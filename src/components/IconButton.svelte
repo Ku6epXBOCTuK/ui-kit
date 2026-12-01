@@ -2,13 +2,13 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 
-	type Variant = "ghost" | "secondary" | "danger";
+	type Variant = "ghost" | "secondary" | "danger" | "ghost-danger";
 	type Size = "sm" | "md" | "lg";
 
 	interface Props extends HTMLButtonAttributes {
 		/** Becomes the button's aria-label; the button has no visible text. */
 		label: string;
-		/** ghost has no chrome until hover, secondary has a border, danger is destructive. */
+		/** ghost has no chrome until hover, secondary has a border, danger is destructive on hover, ghost-danger is always destructive. */
 		variant?: Variant;
 		/** sm, md or lg square. */
 		size?: Size;
@@ -116,6 +116,15 @@
 	}
 
 	.ui-icon-button[data-variant="danger"]:hover:not(:disabled) {
+		background: var(--ui-danger-surface);
+		color: var(--ui-danger);
+	}
+
+	.ui-icon-button[data-variant="ghost-danger"] {
+		color: var(--ui-danger);
+	}
+
+	.ui-icon-button[data-variant="ghost-danger"]:hover:not(:disabled) {
 		background: var(--ui-danger-surface);
 		color: var(--ui-danger);
 	}

@@ -13,7 +13,7 @@ import Badge from "@ku6epxboctuk/ui-kit/components/Badge.svelte";
 | Prop        | Type                                                                    | Default     | Description                                                                   |
 | ----------- | ----------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
 | `tone?`     | `"neutral" \| "accent" \| "success" \| "warning" \| "danger" \| "info"` | `"neutral"` | Colour family: neutral, accent, success, warning, danger or info.             |
-| `variant?`  | `"soft" \| "solid" \| "outline"`                                        | `"soft"`    | Soft tint, solid fill or outline.                                             |
+| `variant?`  | `"soft" \| "solid" \| "outline" \| "dashed"`                            | `"soft"`    | Soft tint, solid fill, outline or dashed.                                     |
 | `size?`     | `"xs" \| "sm" \| "md"`                                                  | `"sm"`      | xs, sm or md padding and text step.                                           |
 | `dot?`      | `boolean`                                                               | `false`     | Draws a small dot before the label.                                           |
 | `color?`    | `string`                                                                |             | A CSS colour that overrides the tone, for data colours outside the six tones. |
@@ -28,15 +28,15 @@ import Button from "@ku6epxboctuk/ui-kit/components/Button.svelte";
 
 Extends `HTMLButtonAttributes`; those attributes and event handlers pass through.
 
-| Prop           | Type                                              | Default       | Description                                                                                                   |
-| -------------- | ------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------- |
-| `variant?`     | `"primary" \| "secondary" \| "ghost" \| "danger"` | `"secondary"` | primary for the main action, secondary for a normal one, ghost for a quiet one, danger for a destructive one. |
-| `size?`        | `"sm" \| "md" \| "lg"`                            | `"md"`        | sm, md or lg height and text step.                                                                            |
-| `icon?`        | `Snippet`                                         |               | Snippet before the label; the spinner takes its place while loading.                                          |
-| `iconAfter?`   | `Snippet`                                         |               | Snippet after the label; hidden while loading.                                                                |
-| `loading?`     | `boolean`                                         | `false`       | Disables the button, sets aria-busy and puts a spinner where the icon goes.                                   |
-| `children?`    | `Snippet`                                         |               | Button label.                                                                                                 |
-| `bind:element` | `HTMLButtonElement`                               |               | Bindable native button element.                                                                               |
+| Prop           | Type                                                                | Default       | Description                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant?`     | `"primary" \| "secondary" \| "ghost" \| "danger" \| "ghost-danger"` | `"secondary"` | primary for the main action, secondary for a normal one, ghost for a quiet one, danger for a solid destructive one, ghost-danger for a quiet destructive one. |
+| `size?`        | `"sm" \| "md" \| "lg"`                                              | `"md"`        | sm, md or lg height and text step.                                                                                                                            |
+| `icon?`        | `Snippet`                                                           |               | Snippet before the label; the spinner takes its place while loading.                                                                                          |
+| `iconAfter?`   | `Snippet`                                                           |               | Snippet after the label; hidden while loading.                                                                                                                |
+| `loading?`     | `boolean`                                                           | `false`       | Disables the button, sets aria-busy and puts a spinner where the icon goes.                                                                                   |
+| `children?`    | `Snippet`                                                           |               | Button label.                                                                                                                                                 |
+| `bind:element` | `HTMLButtonElement`                                                 |               | Bindable native button element.                                                                                                                               |
 
 ## Checkbox
 
@@ -169,15 +169,15 @@ import IconButton from "@ku6epxboctuk/ui-kit/components/IconButton.svelte";
 
 Extends `HTMLButtonAttributes`; those attributes and event handlers pass through.
 
-| Prop           | Type                                 | Default   | Description                                                                     |
-| -------------- | ------------------------------------ | --------- | ------------------------------------------------------------------------------- |
-| `label`        | `string`                             |           | Becomes the button's aria-label; the button has no visible text.                |
-| `variant?`     | `"ghost" \| "secondary" \| "danger"` | `"ghost"` | ghost has no chrome until hover, secondary has a border, danger is destructive. |
-| `size?`        | `"sm" \| "md" \| "lg"`               | `"md"`    | sm, md or lg square.                                                            |
-| `active?`      | `boolean`                            | `false`   | Pressed state: sets aria-pressed and the active style.                          |
-| `expanded?`    | `boolean`                            |           | Value for aria-expanded when the button controls a disclosure.                  |
-| `children`     | `Snippet`                            |           | Icon markup; the label prop carries the text.                                   |
-| `bind:element` | `HTMLButtonElement`                  |           | Bindable native button element.                                                 |
+| Prop           | Type                                                   | Default   | Description                                                                                                                  |
+| -------------- | ------------------------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `label`        | `string`                                               |           | Becomes the button's aria-label; the button has no visible text.                                                             |
+| `variant?`     | `"ghost" \| "secondary" \| "danger" \| "ghost-danger"` | `"ghost"` | ghost has no chrome until hover, secondary has a border, danger is destructive on hover, ghost-danger is always destructive. |
+| `size?`        | `"sm" \| "md" \| "lg"`                                 | `"md"`    | sm, md or lg square.                                                                                                         |
+| `active?`      | `boolean`                                              | `false`   | Pressed state: sets aria-pressed and the active style.                                                                       |
+| `expanded?`    | `boolean`                                              |           | Value for aria-expanded when the button controls a disclosure.                                                               |
+| `children`     | `Snippet`                                              |           | Icon markup; the label prop carries the text.                                                                                |
+| `bind:element` | `HTMLButtonElement`                                    |           | Bindable native button element.                                                                                              |
 
 ## InfoPopover
 
@@ -185,18 +185,19 @@ Extends `HTMLButtonAttributes`; those attributes and event handlers pass through
 import InfoPopover from "@ku6epxboctuk/ui-kit/components/InfoPopover.svelte";
 ```
 
-| Prop        | Type                          | Default | Description                                                                        |
-| ----------- | ----------------------------- | ------- | ---------------------------------------------------------------------------------- |
-| `text?`     | `string`                      | `""`    | Panel text when no content snippet is given.                                       |
-| `content?`  | `Snippet`                     |         | Panel body; wins over text.                                                        |
-| `icon?`     | `Snippet`                     |         | Icon before the default trigger content.                                           |
-| `children?` | `Snippet`                     |         | Default trigger content.                                                           |
-| `trigger?`  | `Snippet<[TriggerState]>`     |         | Replaces the default button; call toggle from the trigger's click.                 |
-| `label?`    | `string`                      |         | Accessible name of the default trigger; falls back to text.                        |
-| `class?`    | `string`                      | `""`    | Extra classes on the default trigger.                                              |
-| `style?`    | `string`                      | `""`    | Inline style on the default trigger.                                               |
-| `onclick?`  | `(event: MouseEvent) => void` |         | Makes the trigger an action: the click calls it and the panel opens only on hover. |
-| `hover?`    | `boolean`                     | `true`  | Opens the panel on hover with a mouse; touch and pen open it on tap only.          |
+| Prop          | Type                          | Default | Description                                                                        |
+| ------------- | ----------------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `text?`       | `string`                      | `""`    | Panel text when no content snippet is given.                                       |
+| `content?`    | `Snippet`                     |         | Panel body; wins over text.                                                        |
+| `icon?`       | `Snippet`                     |         | Icon before the default trigger content.                                           |
+| `children?`   | `Snippet`                     |         | Default trigger content.                                                           |
+| `trigger?`    | `Snippet<[TriggerState]>`     |         | Replaces the default button; call toggle from the trigger's click.                 |
+| `label?`      | `string`                      |         | Accessible name of the default trigger; falls back to text.                        |
+| `class?`      | `string`                      | `""`    | Extra classes on the default trigger.                                              |
+| `style?`      | `string`                      | `""`    | Inline style on the default trigger.                                               |
+| `panelClass?` | `string`                      | `""`    | Extra classes on the panel.                                                        |
+| `onclick?`    | `(event: MouseEvent) => void` |         | Makes the trigger an action: the click calls it and the panel opens only on hover. |
+| `hover?`      | `boolean`                     | `true`  | Opens the panel on hover with a mouse; touch and pen open it on tap only.          |
 
 ## Label
 
@@ -374,6 +375,8 @@ import Select from "@ku6epxboctuk/ui-kit/components/Select.svelte";
 | `multiselect?`       | `boolean`                           | `false`           | Tells assistive tech that several items can be selected.                          |
 | `variant?`           | `"filter" \| "field"`               | `"filter"`        | filter is inline, field fills the width like an input.                            |
 | `size?`              | `"sm" \| "md" \| "lg"`              | `"md"`            | sm, md or lg trigger height.                                                      |
+| `invalid?`           | `boolean`                           | `false`           | Marks the trigger invalid.                                                        |
+| `warning?`           | `boolean`                           | `false`           | Marks the trigger with a warning style.                                           |
 | `class?`             | `string`                            | `""`              | Extra classes on the root.                                                        |
 
 ## TagInput
@@ -427,13 +430,15 @@ import TextInput from "@ku6epxboctuk/ui-kit/components/TextInput.svelte";
 
 Extends `Omit<HTMLInputAttributes, "size" | "value">`; those attributes and event handlers pass through.
 
-| Prop           | Type                   | Default | Description                        |
-| -------------- | ---------------------- | ------- | ---------------------------------- |
-| `bind:value`   | `string`               |         | Bindable text.                     |
-| `size?`        | `"sm" \| "md" \| "lg"` | `"md"`  | sm, md or lg height and text step. |
-| `invalid?`     | `boolean`              | `false` | Marks the input invalid.           |
-| `mono?`        | `boolean`              | `false` | Uses the monospace face.           |
-| `bind:element` | `HTMLInputElement`     |         | Bindable native input element.     |
+| Prop           | Type                   | Default | Description                                          |
+| -------------- | ---------------------- | ------- | ---------------------------------------------------- |
+| `bind:value`   | `string`               |         | Bindable text.                                       |
+| `size?`        | `"sm" \| "md" \| "lg"` | `"md"`  | sm, md or lg height and text step.                   |
+| `invalid?`     | `boolean`              | `false` | Marks the input invalid.                             |
+| `mono?`        | `boolean`              | `false` | Uses the monospace face.                             |
+| `start?`       | `Snippet`              |         | Content before the input, for example a search icon. |
+| `end?`         | `Snippet`              |         | Content after the input, for example a clear button. |
+| `bind:element` | `HTMLInputElement`     |         | Bindable native input element.                       |
 
 ## ToggleChip
 

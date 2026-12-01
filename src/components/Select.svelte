@@ -38,6 +38,10 @@
 		variant?: "filter" | "field";
 		/** sm, md or lg trigger height. */
 		size?: Size;
+		/** Marks the trigger invalid. */
+		invalid?: boolean;
+		/** Marks the trigger with a warning style. */
+		warning?: boolean;
 		/** Extra classes on the root. */
 		class?: string;
 	}
@@ -59,6 +63,8 @@
 		multiselect = false,
 		variant = "filter",
 		size = "md",
+		invalid = false,
+		warning = false,
 		class: className = "",
 	}: Props = $props();
 
@@ -191,16 +197,24 @@
 	data-ui="select"
 	data-variant={variant}
 	data-size={size}
+	data-invalid={invalid || undefined}
+	data-warning={warning || undefined}
 	role="presentation"
 	bind:this={root}
 	onkeydown={handleKeydown}
 >
 	{@render trigger()}
-	<div class="ui-select-popover" popover="manual" bind:this={popover}>
+	<div
+		class="ui-select-popover"
+		data-part="popover"
+		popover="manual"
+		bind:this={popover}
+	>
 		{#if select.open}
 			{#if searchable}
 				<input
 					class="ui-select-search"
+					data-part="search"
 					bind:this={searchInput}
 					value={select.query}
 					oninput={(event) => select.setQuery(event.currentTarget.value)}
@@ -216,6 +230,7 @@
 			{/if}
 			<div
 				class="ui-select-list"
+				data-part="list"
 				id={resolvedListId}
 				bind:this={list}
 				role="listbox"
@@ -225,7 +240,7 @@
 				aria-activedescendant={searchable ? undefined : activeOptionId}
 			>
 				{#if select.filtered.length === 0}
-					<p class="ui-select-empty">{emptyLabel}</p>
+					<p class="ui-select-empty" data-part="empty">{emptyLabel}</p>
 				{:else}
 					{#each select.filtered as item, index (getKey(item))}
 						<button
@@ -233,6 +248,7 @@
 							id={`${baseId}-option-${index}`}
 							role="option"
 							class="ui-select-option"
+							data-part="option"
 							data-active={select.active === item}
 							aria-selected={isSelected(item)}
 							onclick={() => select.pick(item)}
@@ -244,7 +260,7 @@
 				{/if}
 			</div>
 			{#if footer}
-				<div class="ui-select-footer">
+				<div class="ui-select-footer" data-part="footer">
 					{@render footer()}
 				</div>
 			{/if}
@@ -264,7 +280,7 @@
 		width: 100%;
 	}
 
-	:global(.ui-select-trigger) {
+	:where([data-ui="select"]) :global([data-part="trigger"]) {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--ui-space-2);
@@ -283,42 +299,64 @@
 		cursor: pointer;
 	}
 
-	.ui-select[data-size="sm"] :global(.ui-select-trigger) {
+	.ui-select[data-size="sm"] :global([data-part="trigger"]) {
 		height: var(--ui-control-h-sm);
 		font-size: var(--ui-fs-sm);
 	}
 
-	.ui-select[data-size="lg"] :global(.ui-select-trigger) {
+	.ui-select[data-size="lg"] :global([data-part="trigger"]) {
 		height: var(--ui-control-h-lg);
 		font-size: var(--ui-fs-lg);
 	}
 
-	:global(.ui-select-trigger:hover:not(:disabled)) {
+	:where([data-ui="select"])
+		:global([data-part="trigger"]:hover:not(:disabled)) {
 		background: var(--ui-hover);
 		color: var(--ui-fg);
 	}
 
-	:global(.ui-select-trigger:focus-visible),
-	:global(.ui-select-trigger[aria-expanded="true"]) {
+	:where([data-ui="select"]) :global([data-part="trigger"]:focus-visible),
+	:where([data-ui="select"])
+		:global([data-part="trigger"][aria-expanded="true"]) {
 		border-color: var(--ui-accent);
 		color: var(--ui-fg);
 		outline: var(--ui-focus-ring-w) solid var(--ui-focus);
 		outline-offset: var(--ui-focus-ring-offset);
 	}
 
-	:global(.ui-select-trigger:disabled) {
+	.ui-select[data-invalid] :global([data-part="trigger"]) {
+		border-color: var(--ui-danger);
+	}
+
+	.ui-select[data-invalid] :global([data-part="trigger"]:focus-visible),
+	.ui-select[data-invalid]
+		:global([data-part="trigger"][aria-expanded="true"]) {
+		outline-color: var(--ui-danger);
+	}
+
+	.ui-select[data-warning] :global([data-part="trigger"]) {
+		border-color: var(--ui-warning);
+	}
+
+	.ui-select[data-warning] :global([data-part="trigger"]:focus-visible),
+	.ui-select[data-warning]
+		:global([data-part="trigger"][aria-expanded="true"]) {
+		outline-color: var(--ui-warning);
+	}
+
+	:where([data-ui="select"]) :global([data-part="trigger"]:disabled) {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
 
-	:global(.ui-select-trigger > svg) {
+	:where([data-ui="select"]) :global([data-part="trigger"] > svg) {
 		flex: none;
 		width: 1rem;
 		height: 1rem;
 		color: var(--ui-fg-muted);
 	}
 
-	:global(.ui-select-trigger-label) {
+	:where([data-ui="select"]) :global([data-part="trigger-label"]) {
 		flex: 1 1 auto;
 		min-width: 0;
 		overflow: hidden;
@@ -326,26 +364,26 @@
 		white-space: nowrap;
 	}
 
-	:global(.ui-select-trigger-caret) {
+	:where([data-ui="select"]) :global([data-part="trigger-caret"]) {
 		display: inline-flex;
 		flex: none;
 		margin-left: auto;
 		color: var(--ui-fg-muted);
 	}
 
-	:global(.ui-select-trigger-caret svg) {
+	:where([data-ui="select"]) :global([data-part="trigger-caret"] svg) {
 		width: 1rem;
 		height: 1rem;
 	}
 
-	:global(.ui-select-trigger-meta) {
+	:where([data-ui="select"]) :global([data-part="trigger-meta"]) {
 		flex: none;
 		color: var(--ui-fg-muted);
 		font-size: var(--ui-fs-xs);
 		font-variant-numeric: tabular-nums;
 	}
 
-	.ui-select[data-variant="field"] :global(.ui-select-trigger) {
+	.ui-select[data-variant="field"] :global([data-part="trigger"]) {
 		padding: 0 var(--ui-space-3);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		background: var(--ui-field);
@@ -428,7 +466,7 @@
 		height: 1rem;
 	}
 
-	:global(.ui-select-option-mark) {
+	:where([data-ui="select"]) :global([data-part="option-mark"]) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -438,12 +476,12 @@
 		color: var(--ui-accent);
 	}
 
-	:global(.ui-select-option-mark > svg) {
+	:where([data-ui="select"]) :global([data-part="option-mark"] > svg) {
 		width: 1rem;
 		height: 1rem;
 	}
 
-	:global(.ui-select-option-label) {
+	:where([data-ui="select"]) :global([data-part="option-label"]) {
 		flex: 1 1 auto;
 		min-width: 0;
 		overflow: hidden;
@@ -451,7 +489,7 @@
 		white-space: nowrap;
 	}
 
-	:global(.ui-select-option-count) {
+	:where([data-ui="select"]) :global([data-part="option-count"]) {
 		flex: none;
 		color: var(--ui-fg-muted);
 		font-size: var(--ui-fs-xs);

@@ -24,6 +24,8 @@
 		class?: string;
 		/** Inline style on the default trigger. */
 		style?: string;
+		/** Extra classes on the panel. */
+		panelClass?: string;
 		/** Makes the trigger an action: the click calls it and the panel opens only on hover. */
 		onclick?: (event: MouseEvent) => void;
 		/** Opens the panel on hover with a mouse; touch and pen open it on tap only. */
@@ -39,6 +41,7 @@
 		label,
 		class: className = "",
 		style = "",
+		panelClass = "",
 		onclick,
 		hover = true,
 	}: Props = $props();
@@ -177,7 +180,7 @@
 	{/if}
 	{#if open}
 		<div
-			class="ui-info-popover-panel"
+			class="ui-info-popover-panel {panelClass}"
 			data-ui="info-popover-panel"
 			popover="manual"
 			role="note"

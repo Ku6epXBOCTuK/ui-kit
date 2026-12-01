@@ -145,10 +145,10 @@
 
 {#snippet trigger()}
 	<div
-		class="ui-select-trigger ui-tag-trigger"
+		class="ui-tag-trigger"
 		class:is-invalid={invalid}
 		class:is-disabled={disabled}
-		data-ui="tag-input"
+		data-part="trigger"
 		role="presentation"
 		onpointerdown={(event) => {
 			if (event.target === event.currentTarget) {
@@ -216,7 +216,7 @@
 
 {#snippet option(tag: string)}
 	{@const at = needle === "" ? -1 : tag.toLowerCase().indexOf(needle)}
-	<span class="ui-select-option-label">
+	<span class="ui-tag-option-label" data-part="option-label">
 		{#if at < 0}
 			{tag}
 		{:else}
@@ -226,12 +226,15 @@
 		{/if}
 	</span>
 	{#if counts[tag] !== undefined}
-		<span class="ui-select-option-count">{counts[tag]}</span>
+		<span class="ui-tag-option-count" data-part="option-count"
+			>{counts[tag]}</span
+		>
 	{/if}
 {/snippet}
 
 <div
 	class="ui-tag"
+	data-ui="tag-input"
 	onpointerdowncapture={(event) => {
 		const target = event.target as HTMLElement | null;
 		if (target?.closest('[role="option"]') !== null) event.preventDefault();

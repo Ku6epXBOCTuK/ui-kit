@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
 	import type { HTMLInputAttributes } from "svelte/elements";
 
 	type Size = "sm" | "md" | "lg";
@@ -12,6 +13,10 @@
 		invalid?: boolean;
 		/** Uses the monospace face. */
 		mono?: boolean;
+		/** Content before the input, for example a search icon. */
+		start?: Snippet;
+		/** Content after the input, for example a clear button. */
+		end?: Snippet;
 		/** Bindable native input element. */
 		element?: HTMLInputElement;
 	}
@@ -23,31 +28,48 @@
 		mono = false,
 		type = "text",
 		class: className = "",
+		start,
+		end,
 		element = $bindable(),
 		...rest
 	}: Props = $props();
 </script>
 
-<input
-	{...rest}
-	bind:this={element}
-	{type}
-	bind:value
-	aria-invalid={invalid || undefined}
+<div
+	class="ui-input-root"
 	data-ui="input"
 	data-size={size}
 	data-mono={mono || undefined}
-	class="ui-input {className}"
-/>
+	data-invalid={invalid || undefined}
+	data-has-start={start ? true : undefined}
+	data-has-end={end ? true : undefined}
+>
+	{#if start}
+		<span class="ui-input-affix">{@render start()}</span>
+	{/if}
+	<input
+		{...rest}
+		bind:this={element}
+		{type}
+		bind:value
+		aria-invalid={invalid || undefined}
+		class="ui-input {className}"
+	/>
+	{#if end}
+		<span class="ui-input-affix">{@render end()}</span>
+	{/if}
+</div>
 
 <style>
-	.ui-input {
-		display: block;
+	.ui-input-root {
+		display: flex;
+		align-items: center;
 		box-sizing: border-box;
 		width: 100%;
 		min-width: 0;
 		height: var(--ui-control-h-md);
 		padding: 0 var(--ui-space-3);
+		gap: var(--ui-space-2);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-field);
@@ -60,52 +82,78 @@
 			background-color var(--ui-duration) ease;
 	}
 
-	.ui-input[data-size="sm"] {
+	.ui-input-root[data-size="sm"] {
 		height: var(--ui-control-h-sm);
 		padding: 0 var(--ui-space-2);
 		font-size: var(--ui-fs-sm);
 	}
 
-	.ui-input[data-size="lg"] {
+	.ui-input-root[data-size="lg"] {
 		height: var(--ui-control-h-lg);
 		padding: 0 var(--ui-space-4);
 		font-size: var(--ui-fs-lg);
 	}
 
-	.ui-input[data-mono] {
+	.ui-input-root[data-mono] {
 		font-family: var(--ui-font-mono);
+	}
+
+	.ui-input-root:hover:not(:focus-within):has(.ui-input:not(:disabled)) {
+		background: var(--ui-hover);
+	}
+
+	.ui-input-root:focus-within {
+		outline: var(--ui-focus-ring-w) solid var(--ui-focus);
+		outline-offset: -1px;
+		border-color: var(--ui-line-strong);
+	}
+
+	.ui-input-root[data-invalid] {
+		border-color: var(--ui-danger);
+	}
+
+	.ui-input-root[data-invalid]:focus-within {
+		outline-color: var(--ui-danger);
+	}
+
+	.ui-input-root:has(.ui-input:disabled) {
+		background: var(--ui-bg-muted);
+		color: var(--ui-fg-muted);
+	}
+
+	.ui-input {
+		display: block;
+		flex: 1 1 auto;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		line-height: inherit;
+		outline: none;
 	}
 
 	.ui-input::placeholder {
 		color: var(--ui-fg-muted);
 	}
 
-	.ui-input:hover:not(:disabled):not(:focus) {
-		background: var(--ui-hover);
-	}
-
-	.ui-input:focus-visible {
-		outline: var(--ui-focus-ring-w) solid var(--ui-focus);
-		outline-offset: -1px;
-		border-color: var(--ui-line-strong);
-	}
-
-	.ui-input[aria-invalid="true"] {
-		border-color: var(--ui-danger);
-	}
-
-	.ui-input[aria-invalid="true"]:focus-visible {
-		outline-color: var(--ui-danger);
-	}
-
 	.ui-input:disabled {
-		background: var(--ui-bg-muted);
-		color: var(--ui-fg-muted);
 		cursor: not-allowed;
 	}
 
+	.ui-input-affix {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		color: var(--ui-fg-muted);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.ui-input {
+		.ui-input-root {
 			transition: none;
 		}
 	}

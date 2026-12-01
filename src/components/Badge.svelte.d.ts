@@ -1,12 +1,12 @@
 // NOTE: generated from src/components/Badge.svelte by `pnpm build:types`; do not edit.
 import type { Snippet } from "svelte";
 type Tone = "neutral" | "accent" | "success" | "warning" | "danger" | "info";
-type Variant = "soft" | "solid" | "outline";
+type Variant = "soft" | "solid" | "outline" | "dashed";
 type Size = "xs" | "sm" | "md";
 interface Props {
 	/** Colour family: neutral, accent, success, warning, danger or info. */
 	tone?: Tone;
-	/** Soft tint, solid fill or outline. */
+	/** Soft tint, solid fill, outline or dashed. */
 	variant?: Variant;
 	/** xs, sm or md padding and text step. */
 	size?: Size;

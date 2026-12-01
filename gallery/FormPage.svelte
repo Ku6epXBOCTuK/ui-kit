@@ -57,18 +57,18 @@
 {#snippet statusTrigger()}
 	<button
 		type="button"
-		class="ui-select-trigger"
+		data-part="trigger"
 		aria-expanded={statusSelect.open}
 		aria-label="Status"
 		onclick={() => statusSelect.toggle()}
 	>
-		<span class="ui-select-trigger-label">{status ?? "Pick a status"}</span>
-		<span class="ui-select-trigger-caret" aria-hidden="true">▾</span>
+		<span data-part="trigger-label">{status ?? "Pick a status"}</span>
+		<span data-part="trigger-caret" aria-hidden="true">▾</span>
 	</button>
 {/snippet}
 
 {#snippet statusOption(value: string)}
-	<span class="ui-select-option-label">{value}</span>
+	<span data-part="option-label">{value}</span>
 {/snippet}
 
 {#snippet formFooter()}

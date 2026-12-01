@@ -113,18 +113,18 @@
 {/snippet}
 
 {#snippet caret()}
-	<span class="ui-select-trigger-caret" aria-hidden="true">▾</span>
+	<span data-part="trigger-caret" aria-hidden="true">▾</span>
 {/snippet}
 
 {#snippet singleTrigger()}
 	<button
 		type="button"
-		class="ui-select-trigger"
+		data-part="trigger"
 		aria-expanded={one.open}
 		aria-label="Status"
 		onclick={() => one.toggle()}
 	>
-		<span class="ui-select-trigger-label">{single ?? "Pick a status"}</span>
+		<span data-part="trigger-label">{single ?? "Pick a status"}</span>
 		{@render caret()}
 	</button>
 {/snippet}
@@ -132,13 +132,13 @@
 {#snippet multiTrigger()}
 	<button
 		type="button"
-		class="ui-select-trigger"
+		data-part="trigger"
 		aria-expanded={multi.open}
 		aria-label="Status filter"
 		onclick={() => multi.toggle()}
 	>
-		<span class="ui-select-trigger-label">Status</span>
-		<span class="ui-select-trigger-meta">{picked.length}</span>
+		<span data-part="trigger-label">Status</span>
+		<span data-part="trigger-meta">{picked.length}</span>
 		{@render caret()}
 	</button>
 {/snippet}
@@ -146,27 +146,27 @@
 {#snippet rowTrigger()}
 	<button
 		type="button"
-		class="ui-select-trigger"
+		data-part="trigger"
 		aria-expanded={row.open}
 		aria-label="Close reason"
 		onclick={() => row.toggle()}
 	>
-		<span class="ui-select-trigger-label">{rowStatus ?? "Pick a reason"}</span>
+		<span data-part="trigger-label">{rowStatus ?? "Pick a reason"}</span>
 		{@render caret()}
 	</button>
 {/snippet}
 
 {#snippet plainOption(status: string)}
-	<span class="ui-select-option-label">{status}</span>
+	<span data-part="option-label">{status}</span>
 {/snippet}
 
 {#snippet markOption(status: string)}
-	<span class="ui-select-option-mark" aria-hidden="true">
+	<span data-part="option-mark" aria-hidden="true">
 		{#if picked.includes(status)}
 			✓
 		{/if}
 	</span>
-	<span class="ui-select-option-label">{status}</span>
+	<span data-part="option-label">{status}</span>
 {/snippet}
 
 {#snippet clearFooter()}

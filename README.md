@@ -182,11 +182,10 @@ They extend the matching `HTMLButtonAttributes` / `HTMLInputAttributes`, so
 `disabled`, `type`, `name`, `aria-*` and event handlers pass straight through.
 
 `Select` cannot style the trigger for you, because the trigger is your snippet.
-It publishes class hooks instead: `ui-select-trigger`,
-`ui-select-trigger-label`, `ui-select-trigger-caret`, `ui-select-trigger-meta`
-for the trigger, and `ui-select-option-mark`, `ui-select-option-label`,
-`ui-select-option-count` for the options. `TagInput` builds its trigger from
-those hooks.
+Put `data-part` on the parts you render: `trigger`, `trigger-label`,
+`trigger-caret`, `trigger-meta` on the trigger, and `option-mark`,
+`option-label`, `option-count` on option content. `Select` styles those parts.
+`TagInput` builds its trigger from the same parts.
 
 On open, `Select` moves focus into the list, or into the search input when
 `searchable` is set, and points `aria-activedescendant` at the active option, so
@@ -233,6 +232,8 @@ areas.
   `interface Props` of every component. Prop descriptions come from the doc
   comment above the prop.
 - `pnpm docs:check` fails when the generated reference is out of date.
+- `pnpm build:manifest` writes `src/manifest.ts` with the public hook contract.
+- `pnpm check:manifest` fails when the manifest is out of date or a declared hook is missing from source.
 - `pnpm preview` serves the token page on
   [http://localhost:4321/preview/](http://localhost:4321/preview/) with all four
   theme and mode combinations side by side.

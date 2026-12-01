@@ -21,6 +21,8 @@ interface Props {
 	class?: string;
 	/** Inline style on the default trigger. */
 	style?: string;
+	/** Extra classes on the panel. */
+	panelClass?: string;
 	/** Makes the trigger an action: the click calls it and the panel opens only on hover. */
 	onclick?: (event: MouseEvent) => void;
 	/** Opens the panel on hover with a mouse; touch and pen open it on tap only. */

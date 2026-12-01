@@ -35,6 +35,10 @@ declare function $$render<T>(): {
 		variant?: "filter" | "field";
 		/** sm, md or lg trigger height. */
 		size?: "sm" | "md" | "lg";
+		/** Marks the trigger invalid. */
+		invalid?: boolean;
+		/** Marks the trigger with a warning style. */
+		warning?: boolean;
 		/** Extra classes on the root. */
 		class?: string;
 	};

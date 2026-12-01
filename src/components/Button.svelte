@@ -2,11 +2,11 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 
-	type Variant = "primary" | "secondary" | "ghost" | "danger";
+	type Variant = "primary" | "secondary" | "ghost" | "danger" | "ghost-danger";
 	type Size = "sm" | "md" | "lg";
 
 	interface Props extends HTMLButtonAttributes {
-		/** primary for the main action, secondary for a normal one, ghost for a quiet one, danger for a destructive one. */
+		/** primary for the main action, secondary for a normal one, ghost for a quiet one, danger for a solid destructive one, ghost-danger for a quiet destructive one. */
 		variant?: Variant;
 		/** sm, md or lg height and text step. */
 		size?: Size;
@@ -140,6 +140,17 @@
 	.ui-button[data-variant="danger"]:hover:not(:disabled) {
 		background: var(--ui-danger);
 		border-color: var(--ui-line-strong);
+	}
+
+	.ui-button[data-variant="ghost-danger"] {
+		background: transparent;
+		border-color: transparent;
+		color: var(--ui-danger);
+	}
+
+	.ui-button[data-variant="ghost-danger"]:hover:not(:disabled) {
+		background: var(--ui-danger-surface);
+		color: var(--ui-danger);
 	}
 
 	.ui-button:focus-visible {
