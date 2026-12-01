@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.12.0](https://github.com/Ku6epXBOCTuK/ui-kit/compare/c1afdb9a2a23d0ada3ce9d1679cb73488e761205..0.12.0) - 2026-12-01
+#### Features
+- add public hook contract and styling APIs - ([c1afdb9](https://github.com/Ku6epXBOCTuK/ui-kit/commit/c1afdb9a2a23d0ada3ce9d1679cb73488e761205)) - Ku6epXBOCTuK
+
+- - -
+
 ## [0.11.0](https://github.com/Ku6epXBOCTuK/ui-kit/compare/db7d09bd7b704c9dedf5443d710e04de636e1000..0.11.0) - 2026-11-21
 #### Features
 - add List component - ([5de3e02](https://github.com/Ku6epXBOCTuK/ui-kit/commit/5de3e0297f561a30d71216be848cfe301e492a1a)) - Ku6epXBOCTuK
