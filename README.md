@@ -182,10 +182,10 @@ They extend the matching `HTMLButtonAttributes` / `HTMLInputAttributes`, so
 `disabled`, `type`, `name`, `aria-*` and event handlers pass straight through.
 
 `Select` cannot style the trigger for you, because the trigger is your snippet.
-Put `data-part` on the parts you render: `trigger`, `trigger-label`,
-`trigger-caret`, `trigger-meta` on the trigger, and `option-mark`,
-`option-label`, `option-count` on option content. `Select` styles those parts.
-`TagInput` builds its trigger from the same parts.
+Put `data-part` on the parts you render and follow the public parts contract in
+[`docs/reference/components.md`](docs/reference/components.md) and
+`@ku6epxboctuk/ui-kit/manifest`. `TagInput` builds its trigger from the same
+parts.
 
 On open, `Select` moves focus into the list, or into the search input when
 `searchable` is set, and points `aria-activedescendant` at the active option, so
@@ -233,7 +233,7 @@ areas.
   comment above the prop.
 - `pnpm docs:check` fails when the generated reference is out of date.
 - `pnpm build:manifest` writes `src/manifest.ts` with the public hook contract.
-- `pnpm check:manifest` fails when the manifest is out of date or a declared hook is missing from source.
+- `pnpm check:manifest` fails when the manifest is out of date or when `data-part` hooks in component sources and the manifest contract diverge in either direction.
 - `pnpm preview` serves the token page on
   [http://localhost:4321/preview/](http://localhost:4321/preview/) with all four
   theme and mode combinations side by side.

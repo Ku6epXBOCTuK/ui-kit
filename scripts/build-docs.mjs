@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { format } from "./format.mjs";
+import { CONTRACT, componentKeyFromFile } from "./manifest-contract.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const componentsDir = path.join(root, "src", "components");
@@ -133,6 +134,10 @@ async function documentComponent(fileName, source) {
 		)
 		.filter(Boolean);
 
+	const contractKey = componentKeyFromFile(fileName);
+	const contract = CONTRACT[contractKey];
+	const consumerParts = new Set(contract?.consumerParts ?? []);
+
 	const lines = [
 		`## ${name}`,
 		"",
@@ -157,6 +162,20 @@ async function documentComponent(fileName, source) {
 		);
 	}
 	lines.push("");
+	if (contract) {
+		lines.push("### Public parts", "");
+		lines.push(
+			`Contract: [\`@ku6epxboctuk/ui-kit/manifest\`](../../src/manifest.ts) (\`publicParts.${contractKey}\`).`,
+			"",
+		);
+		if (contract.note) lines.push(contract.note, "");
+		lines.push("| Part | Rendered by |", "| --- | --- |");
+		for (const part of contract.parts) {
+			const role = consumerParts.has(part) ? "consumer" : "component";
+			lines.push(`| \`${part}\` | ${role} |`);
+		}
+		lines.push("");
+	}
 	return lines.join("\n");
 }
 
@@ -170,11 +189,11 @@ async function build() {
 		sections.push(await documentComponent(file, source));
 	}
 	const raw = [
-		"# Component props",
+		"# Component reference",
 		"",
-		"Generated from `interface Props` in `src/components` by `pnpm docs:build`. Do not edit by hand: rerun the command instead.",
+		"Generated from `src/components` and the manifest contract by `pnpm docs:build`. Do not edit by hand: rerun the command instead.",
 		"",
-		"A prop shown as `bind:name` is bindable; `?` marks an optional prop.",
+		"A prop shown as `bind:name` is bindable; `?` marks an optional prop. Public parts come from `@ku6epxboctuk/ui-kit/manifest`.",
 		"",
 		...sections,
 	].join("\n");

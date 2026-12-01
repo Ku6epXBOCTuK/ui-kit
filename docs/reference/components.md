@@ -1,8 +1,8 @@
-# Component props
+# Component reference
 
-Generated from `interface Props` in `src/components` by `pnpm docs:build`. Do not edit by hand: rerun the command instead.
+Generated from `src/components` and the manifest contract by `pnpm docs:build`. Do not edit by hand: rerun the command instead.
 
-A prop shown as `bind:name` is bindable; `?` marks an optional prop.
+A prop shown as `bind:name` is bindable; `?` marks an optional prop. Public parts come from `@ku6epxboctuk/ui-kit/manifest`.
 
 ## Badge
 
@@ -379,6 +379,28 @@ import Select from "@ku6epxboctuk/ui-kit/components/Select.svelte";
 | `warning?`           | `boolean`                           | `false`           | Marks the trigger with a warning style.                                           |
 | `class?`             | `string`                            | `""`              | Extra classes on the root.                                                        |
 
+### Public parts
+
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.select`).
+
+DOM hooks for Select. `consumerParts` are rendered by the consumer inside trigger/option snippets; the rest are rendered by the component.
+
+| Part            | Rendered by |
+| --------------- | ----------- |
+| `popover`       | component   |
+| `search`        | component   |
+| `list`          | component   |
+| `empty`         | component   |
+| `option`        | component   |
+| `footer`        | component   |
+| `trigger`       | consumer    |
+| `trigger-label` | consumer    |
+| `trigger-meta`  | consumer    |
+| `trigger-caret` | consumer    |
+| `option-mark`   | consumer    |
+| `option-label`  | consumer    |
+| `option-count`  | consumer    |
+
 ## TagInput
 
 ```svelte
@@ -406,6 +428,18 @@ import TagInput from "@ku6epxboctuk/ui-kit/components/TagInput.svelte";
 | `showAll?`     | `boolean`                                   | `true`                               | Opens all suggestions on focus; otherwise the list waits for typed text.                  |
 | `variant?`     | `"filter" \| "field"`                       | `"field"`                            | filter is inline, field fills the width.                                                  |
 | `class?`       | `string`                                    | `""`                                 | Extra classes on the root.                                                                |
+
+### Public parts
+
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.tagInput`).
+
+DOM hooks rendered by TagInput. They follow the Select styling contract; consumers do not render them.
+
+| Part           | Rendered by |
+| -------------- | ----------- |
+| `trigger`      | component   |
+| `option-label` | component   |
+| `option-count` | component   |
 
 ## TextArea
 
