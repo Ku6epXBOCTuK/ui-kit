@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.12.1](https://github.com/Ku6epXBOCTuK/ui-kit/compare/b654eace3a8849d62e276f34a5d657d019bc0fa2..0.12.1) - 2026-12-01
+#### Bug Fixes
+- validate data-part contract in both directions - ([b654eac](https://github.com/Ku6epXBOCTuK/ui-kit/commit/b654eace3a8849d62e276f34a5d657d019bc0fa2)) - Ku6epXBOCTuK
+
+- - -
+
 ## [0.12.0](https://github.com/Ku6epXBOCTuK/ui-kit/compare/c1afdb9a2a23d0ada3ce9d1679cb73488e761205..0.12.0) - 2026-12-01
 #### Features
 - add public hook contract and styling APIs - ([c1afdb9](https://github.com/Ku6epXBOCTuK/ui-kit/commit/c1afdb9a2a23d0ada3ce9d1679cb73488e761205)) - Ku6epXBOCTuK
