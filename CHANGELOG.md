@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.12.2](https://github.com/Ku6epXBOCTuK/ui-kit/compare/239bfc0cdf1db5acb9be79f72a3b9fe3b6ab4530..0.12.2) - 2026-12-03
+#### Bug Fixes
+- publish runtime js and types from dist for node 26 - ([239bfc0](https://github.com/Ku6epXBOCTuK/ui-kit/commit/239bfc0cdf1db5acb9be79f72a3b9fe3b6ab4530)) - Ku6epXBOCTuK
+
+- - -
+
 ## [0.12.1](https://github.com/Ku6epXBOCTuK/ui-kit/compare/b654eace3a8849d62e276f34a5d657d019bc0fa2..0.12.1) - 2026-12-01
 #### Bug Fixes
 - validate data-part contract in both directions - ([b654eac](https://github.com/Ku6epXBOCTuK/ui-kit/commit/b654eace3a8849d62e276f34a5d657d019bc0fa2)) - Ku6epXBOCTuK
