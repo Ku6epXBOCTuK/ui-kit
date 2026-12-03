@@ -38,6 +38,9 @@ jobs:
       - name: Check tokens
         run: pnpm check:tokens
 
+      - name: Build manifest
+        run: pnpm build:manifest
+
       - name: Check manifest
         run: pnpm check:manifest
 

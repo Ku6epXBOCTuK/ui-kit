@@ -23,7 +23,10 @@
 	"exports": {
 		"./tokens.css": "./tokens.css",
 		"./kawaii.css": "./tokens/kawaii.css",
-		"./manifest": "./src/manifest.ts",
+		"./manifest": {
+			"types": "./dist/manifest.d.ts",
+			"default": "./dist/manifest.js"
+		},
 		"./headless/*.svelte.ts": "./src/headless/*.svelte.ts",
 		"./components/*.svelte": {
 			"types": "./src/components/*.svelte.d.ts",
@@ -38,7 +41,8 @@
 		"docs/",
 		"!tokens/tool.src.css",
 		"src/",
-		"!src/**/*.spec.*"
+		"!src/**/*.spec.*",
+		"dist/"
 	],
 	"sideEffects": [
 		"*.css"
@@ -56,7 +60,7 @@
 		"check:manifest": "node scripts/build-manifest.mjs --check",
 		"docs:build": "node scripts/build-docs.mjs",
 		"docs:check": "node scripts/build-docs.mjs --check",
-		"post-check": "goh comments && pnpm format:check && pnpm check && pnpm check:types && pnpm check:tokens && pnpm check:manifest && pnpm docs:check && pnpm test",
+		"post-check": "goh comments && pnpm format:check && pnpm check && pnpm check:types && pnpm check:tokens && pnpm build:manifest && pnpm check:manifest && pnpm docs:check && pnpm test",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
@@ -65,7 +69,7 @@
 		"dev": "vite --config vite.config.gallery.ts --open",
 		"build:gallery": "vite build --config vite.config.gallery.ts",
 		"preview": "node scripts/preview.mjs",
-		"prepublishOnly": "pnpm check && pnpm test && pnpm build:themes && pnpm check:manifest && pnpm docs:check && pnpm check:types"
+		"prepublishOnly": "pnpm check && pnpm test && pnpm build:themes && pnpm build:manifest && pnpm check:manifest && pnpm docs:check && pnpm check:types"
 	},
 	"peerDependencies": {
 		"svelte": "^5.57.0"

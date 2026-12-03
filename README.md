@@ -232,7 +232,7 @@ areas.
   `interface Props` of every component. Prop descriptions come from the doc
   comment above the prop.
 - `pnpm docs:check` fails when the generated reference is out of date.
-- `pnpm build:manifest` writes `src/manifest.ts` with the public hook contract.
+- `pnpm build:manifest` writes `dist/manifest.js` and `dist/manifest.d.ts` with the public hook contract (runtime + types).
 - `pnpm check:manifest` fails when the manifest is out of date or when `data-part` hooks in component sources and the manifest contract diverge in either direction.
 - `pnpm preview` serves the token page on
   [http://localhost:4321/preview/](http://localhost:4321/preview/) with all four

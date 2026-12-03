@@ -165,7 +165,7 @@ async function documentComponent(fileName, source) {
 	if (contract) {
 		lines.push("### Public parts", "");
 		lines.push(
-			`Contract: [\`@ku6epxboctuk/ui-kit/manifest\`](../../src/manifest.ts) (\`publicParts.${contractKey}\`).`,
+			`Contract: [\`@ku6epxboctuk/ui-kit/manifest\`](../../dist/manifest.d.ts) (\`publicParts.${contractKey}\`).`,
 			"",
 		);
 		if (contract.note) lines.push(contract.note, "");

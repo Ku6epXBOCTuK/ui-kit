@@ -1,17 +1,18 @@
-import { execSync } from "node:child_process";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { CONTRACT, componentKeyFromFile } from "./manifest-contract.mjs";
 
 const ROOT = process.cwd();
-const OUT = resolve(ROOT, "src/manifest.ts");
+const DIST_DIR = resolve(ROOT, "dist");
+const OUT_JS = resolve(DIST_DIR, "manifest.js");
+const OUT_DTS = resolve(DIST_DIR, "manifest.d.ts");
 const COMPONENTS_DIR = resolve(ROOT, "src/components");
 const check = process.argv.includes("--check");
 
 const banner = `// NOTE: Generated file. Edit scripts/manifest-contract.mjs and run \`pnpm build:manifest\`.
 `;
 
-function render() {
+function renderJs() {
 	const lines = [banner, "export const publicParts = {"];
 	for (const [ui, entry] of Object.entries(CONTRACT)) {
 		lines.push(`\t${ui}: {`);
@@ -26,7 +27,27 @@ function render() {
 		lines.push("\t\t],");
 		lines.push("\t},");
 	}
-	lines.push("} as const;");
+	lines.push("};");
+	lines.push("");
+	return lines.join("\n");
+}
+
+function renderDts() {
+	const lines = [banner, "export declare const publicParts: {"];
+	for (const [ui, entry] of Object.entries(CONTRACT)) {
+		lines.push(`\treadonly ${ui}: {`);
+		lines.push("\t\treadonly note: string;");
+		lines.push("\t\treadonly parts: readonly [");
+		for (const part of entry.parts)
+			lines.push(`\t\t\t${JSON.stringify(part)},`);
+		lines.push("\t\t];");
+		lines.push("\t\treadonly consumerParts: readonly [");
+		for (const part of entry.consumerParts)
+			lines.push(`\t\t\t${JSON.stringify(part)},`);
+		lines.push("\t\t];");
+		lines.push("\t};");
+	}
+	lines.push("};");
 	lines.push("");
 	lines.push("export type PublicParts = typeof publicParts;");
 	lines.push("export type PublicPartUi = keyof PublicParts;");
@@ -104,41 +125,33 @@ async function verifySource() {
 	}
 }
 
-function formatFile(file) {
-	const cmd =
-		process.platform === "win32"
-			? `pnpm.cmd exec biome format --write "${file}"`
-			: `pnpm exec biome format --write "${file}"`;
-	execSync(cmd, { cwd: ROOT, stdio: "ignore" });
-}
-
 await verifySource();
-const next = render();
+const nextJs = renderJs();
+const nextDts = renderDts();
 
 if (check) {
-	const tmp = resolve(ROOT, "src/manifest.check.ts");
+	const tmpJs = resolve(DIST_DIR, "manifest.check.js");
+	const tmpDts = resolve(DIST_DIR, "manifest.check.d.ts");
 	try {
-		await writeFile(tmp, next, "utf8");
-		formatFile(tmp);
-		const formatted = await readFile(tmp, "utf8");
-		let current = "";
-		try {
-			current = await readFile(OUT, "utf8");
-		} catch {
-			current = "";
-		}
-		if (current !== formatted) {
+		await mkdir(DIST_DIR, { recursive: true });
+		await writeFile(tmpJs, nextJs, "utf8");
+		await writeFile(tmpDts, nextDts, "utf8");
+		const currentJs = await readFile(OUT_JS, "utf8").catch(() => "");
+		const currentDts = await readFile(OUT_DTS, "utf8").catch(() => "");
+		if (currentJs !== nextJs || currentDts !== nextDts) {
 			console.error(
-				"src/manifest.ts is out of date. Run `pnpm build:manifest`.",
+				"dist/manifest.js or dist/manifest.d.ts is out of date. Run `pnpm build:manifest`.",
 			);
 			process.exit(1);
 		}
 		console.log("manifest ok");
 	} finally {
-		await (await import("node:fs/promises")).rm(tmp, { force: true });
+		await rm(tmpJs, { force: true });
+		await rm(tmpDts, { force: true });
 	}
 } else {
-	await writeFile(OUT, next, "utf8");
-	formatFile(OUT);
-	console.log("wrote src/manifest.ts");
+	await mkdir(DIST_DIR, { recursive: true });
+	await writeFile(OUT_JS, nextJs, "utf8");
+	await writeFile(OUT_DTS, nextDts, "utf8");
+	console.log("wrote dist/manifest.js and dist/manifest.d.ts");
 }

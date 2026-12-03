@@ -381,7 +381,7 @@ import Select from "@ku6epxboctuk/ui-kit/components/Select.svelte";
 
 ### Public parts
 
-Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.select`).
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../dist/manifest.d.ts) (`publicParts.select`).
 
 DOM hooks for Select. `consumerParts` are rendered by the consumer inside trigger/option snippets; the rest are rendered by the component.
 
@@ -431,7 +431,7 @@ import TagInput from "@ku6epxboctuk/ui-kit/components/TagInput.svelte";
 
 ### Public parts
 
-Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.tagInput`).
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../dist/manifest.d.ts) (`publicParts.tagInput`).
 
 DOM hooks rendered by TagInput. They follow the Select styling contract; consumers do not render them.
 
