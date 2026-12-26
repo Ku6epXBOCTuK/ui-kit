@@ -25,6 +25,10 @@ function render() {
 		for (const part of entry.consumerParts)
 			lines.push(`\t\t\t${JSON.stringify(part)},`);
 		lines.push("\t\t],");
+		lines.push("\t\tcssVars: [");
+		for (const name of entry.cssVars)
+			lines.push(`\t\t\t${JSON.stringify(name)},`);
+		lines.push("\t\t],");
 		lines.push("\t},");
 	}
 	lines.push("} as const;");
@@ -35,6 +39,8 @@ function render() {
 	lines.push('\tPublicParts[U]["parts"][number];');
 	lines.push("export type PublicConsumerPartOf<U extends PublicPartUi> =");
 	lines.push('\tPublicParts[U]["consumerParts"][number];');
+	lines.push("export type PublicCssVarOf<U extends PublicPartUi> =");
+	lines.push('\tPublicParts[U]["cssVars"][number];');
 	lines.push("");
 	return lines.join("\n");
 }
@@ -77,6 +83,24 @@ async function verifySource() {
 		for (const part of entry.parts) {
 			if (!found.has(part)) {
 				throw new Error(`${file} missing declared data-part="${part}"`);
+			}
+		}
+
+		const cssVars = entry.cssVars ?? [];
+		if (cssVars.length !== new Set(cssVars).size) {
+			throw new Error(`${key}.cssVars contains duplicates`);
+		}
+		const body = source.match(new RegExp(`\\.ui-${key}-body\\s*\\{([^}]*)\\}`));
+		for (const name of cssVars) {
+			if (!new RegExp(`(?:^|\\s)${name}\\s*:`, "m").test(source)) {
+				throw new Error(`${file} does not declare ${name}`);
+			}
+			const usesPad =
+				body && new RegExp(`padding:[^;]*var\\(${name}\\)`).test(body[1]);
+			if (!usesPad) {
+				throw new Error(
+					`${file}: .ui-${key}-body padding must use var(${name})`,
+				);
 			}
 		}
 

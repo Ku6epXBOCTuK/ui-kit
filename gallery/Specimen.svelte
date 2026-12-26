@@ -447,14 +447,12 @@
 					<TextInput {id} placeholder="Optional" />
 				{/snippet}
 			</Field>
-			<div
-				style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;"
-			>
+			{#snippet footer()}
 				<Button onclick={() => (modalOpen = false)}>Cancel</Button>
 				<Button variant="danger" onclick={() => (modalOpen = false)}
 					>Delete</Button
 				>
-			</div>
+			{/snippet}
 		</Modal>
 	</div>
 </div>

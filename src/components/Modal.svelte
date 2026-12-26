@@ -21,6 +21,8 @@
 		closeIcon?: Snippet;
 		/** Header actions shown next to the close button. */
 		actions?: Snippet;
+		/** Full-width footer below the scrollable body. */
+		footer?: Snippet;
 		/** Dialog body. */
 		children: Snippet;
 	}
@@ -34,6 +36,7 @@
 		onclose,
 		closeIcon,
 		actions,
+		footer,
 		children,
 	}: Props = $props();
 
@@ -88,10 +91,16 @@
 	<div class="ui-modal-body">
 		{@render children()}
 	</div>
+	{#if footer}
+		<footer class="ui-modal-footer" data-part="footer">
+			{@render footer()}
+		</footer>
+	{/if}
 </dialog>
 
 <style>
 	.ui-modal {
+		--modal-pad: var(--ui-space-6);
 		width: 30rem;
 		max-width: calc(100vw - var(--ui-space-6));
 		max-height: calc(100dvh - var(--ui-space-6));
@@ -118,16 +127,13 @@
 	}
 
 	.ui-modal[data-size="full"] {
+		--modal-pad: var(--ui-space-3);
 		width: fit-content;
 		max-width: calc(100dvw - var(--ui-space-6));
 	}
 
-	.ui-modal[data-size="full"] .ui-modal-body {
-		padding: 0 var(--ui-space-3) var(--ui-space-3);
-	}
-
 	.ui-modal[data-size="full"] .ui-modal-top {
-		padding: var(--ui-space-2) var(--ui-space-3);
+		padding: var(--ui-space-2) var(--modal-pad);
 	}
 
 	.ui-modal[data-size="full"] .ui-modal-title {
@@ -151,7 +157,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--ui-space-2);
-		padding: var(--ui-space-5) var(--ui-space-6) var(--ui-space-2);
+		padding: var(--ui-space-5) var(--modal-pad) var(--ui-space-2);
 	}
 
 	.ui-modal-title {
@@ -170,7 +176,17 @@
 		overflow-y: auto;
 		display: flex;
 		flex-direction: column;
-		padding: 0 var(--ui-space-6) var(--ui-space-6);
+		padding: 0 var(--modal-pad) var(--modal-pad);
+	}
+
+	.ui-modal-footer {
+		flex: none;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--ui-space-2);
+		padding: var(--ui-space-3) var(--modal-pad);
+		border-top: var(--ui-line-w) solid var(--ui-line);
 	}
 
 	.ui-modal::backdrop {

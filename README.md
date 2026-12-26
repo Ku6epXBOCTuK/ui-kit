@@ -211,6 +211,11 @@ description, a body that stacks its children, and a footer separated by a line
 for the form actions. `flush` drops the body padding for tables and scroll
 areas.
 
+`Modal` publishes the body inset as `--modal-pad` on `[data-ui="modal"]`, so
+snippets can align full-bleed content without repeating the spacing step. A
+`footer` snippet renders in a full-width `data-part="footer"` bar below the
+scrollable body, for actions that must reach the modal edges.
+
 ## Scripts
 
 - `pnpm build:themes` writes `tokens/tool.css` from `tokens/tool.src.css`. Run

@@ -176,6 +176,12 @@ async function documentComponent(fileName, source) {
 		}
 		lines.push("");
 	}
+	if (contract?.cssVars?.length) {
+		lines.push("### Published CSS properties", "");
+		lines.push("| Property |", "| --- |");
+		for (const name of contract.cssVars) lines.push(`| \`${name}\` |`);
+		lines.push("");
+	}
 	return lines.join("\n");
 }
 

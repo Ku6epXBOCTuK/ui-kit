@@ -239,7 +239,24 @@ import Modal from "@ku6epxboctuk/ui-kit/components/Modal.svelte";
 | `onclose`      | `() => void`                    |             | Called whenever the dialog closes, including Escape and the backdrop.    |
 | `closeIcon?`   | `Snippet`                       |             | Replaces the default close glyph.                                        |
 | `actions?`     | `Snippet`                       |             | Header actions shown next to the close button.                           |
+| `footer?`      | `Snippet`                       |             | Full-width footer below the scrollable body.                             |
 | `children`     | `Snippet`                       |             | Dialog body.                                                             |
+
+### Public parts
+
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.modal`).
+
+DOM hooks for Modal. `--modal-pad` on the modal root publishes the body inset to snippets.
+
+| Part     | Rendered by |
+| -------- | ----------- |
+| `footer` | component   |
+
+### Published CSS properties
+
+| Property      |
+| ------------- |
+| `--modal-pad` |
 
 ## Notice
 

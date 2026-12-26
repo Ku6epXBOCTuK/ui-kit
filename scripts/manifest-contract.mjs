@@ -1,4 +1,10 @@
 export const CONTRACT = {
+	modal: {
+		note: "DOM hooks for Modal. `--modal-pad` on the modal root publishes the body inset to snippets.",
+		parts: ["footer"],
+		consumerParts: [],
+		cssVars: ["--modal-pad"],
+	},
 	select: {
 		note: "DOM hooks for Select. `consumerParts` are rendered by the consumer inside trigger/option snippets; the rest are rendered by the component.",
 		parts: [
@@ -25,11 +31,13 @@ export const CONTRACT = {
 			"option-label",
 			"option-count",
 		],
+		cssVars: [],
 	},
 	tagInput: {
 		note: "DOM hooks rendered by TagInput. They follow the Select styling contract; consumers do not render them.",
 		parts: ["trigger", "option-label", "option-count"],
 		consumerParts: [],
+		cssVars: [],
 	},
 };
 
