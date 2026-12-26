@@ -60,7 +60,7 @@
 		"check:manifest": "node scripts/build-manifest.mjs --check",
 		"docs:build": "node scripts/build-docs.mjs",
 		"docs:check": "node scripts/build-docs.mjs --check",
-		"post-check": "goh comments && pnpm format:check && pnpm check && pnpm check:types && pnpm check:tokens && pnpm build:manifest && pnpm check:manifest && pnpm docs:check && pnpm test",
+		"post-check": "goh-comments && pnpm format:check && pnpm check && pnpm check:types && pnpm check:tokens && pnpm build:manifest && pnpm check:manifest && pnpm docs:check && pnpm test",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
