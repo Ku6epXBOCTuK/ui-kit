@@ -3,7 +3,7 @@
 	import {
 		placePopover,
 		type PopoverPlacement,
-	} from "../headless/popover.svelte.ts";
+	} from "../headless/popover.svelte.js";
 
 	interface Props {
 		/** Whether the panel is shown. */

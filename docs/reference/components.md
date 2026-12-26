@@ -359,7 +359,7 @@ import Select from "@ku6epxboctuk/ui-kit/components/Select.svelte";
 
 | Prop                 | Type                                | Default           | Description                                                                       |
 | -------------------- | ----------------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| `select`             | `Select<T>`                         |                   | State and behaviour from createSelect.                                            |
+| `select`             | `SelectMachine<T>`                  |                   | State and behaviour from createSelect.                                            |
 | `getKey`             | `(item: T) => string \| number`     |                   | Stable key of an item, used by the keyed each.                                    |
 | `trigger`            | `Snippet`                           |                   | Your trigger markup; the list opens when select.open turns true.                  |
 | `option`             | `Snippet<[T]>`                      |                   | Snippet for one option, called with the item.                                     |
@@ -381,7 +381,7 @@ import Select from "@ku6epxboctuk/ui-kit/components/Select.svelte";
 
 ### Public parts
 
-Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../dist/manifest.d.ts) (`publicParts.select`).
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.select`).
 
 DOM hooks for Select. `consumerParts` are rendered by the consumer inside trigger/option snippets; the rest are rendered by the component.
 
@@ -431,7 +431,7 @@ import TagInput from "@ku6epxboctuk/ui-kit/components/TagInput.svelte";
 
 ### Public parts
 
-Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../dist/manifest.d.ts) (`publicParts.tagInput`).
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.tagInput`).
 
 DOM hooks rendered by TagInput. They follow the Select styling contract; consumers do not render them.
 

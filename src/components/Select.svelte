@@ -1,13 +1,13 @@
 <script lang="ts" generics="T">
-	import { placePopover } from "../headless/popover.svelte.ts";
-	import type { Select } from "../headless/select.svelte.ts";
+	import { placePopover } from "../headless/popover.svelte.js";
+	import type { Select as SelectMachine } from "../headless/select.svelte.js";
 	import type { Snippet } from "svelte";
 
 	type Size = "sm" | "md" | "lg";
 
 	interface Props {
 		/** State and behaviour from createSelect. */
-		select: Select<T>;
+		select: SelectMachine<T>;
 		/** Stable key of an item, used by the keyed each. */
 		getKey: (item: T) => string | number;
 		/** Your trigger markup; the list opens when select.open turns true. */

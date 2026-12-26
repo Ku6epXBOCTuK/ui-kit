@@ -1,4 +1,4 @@
-import { createSelect } from "./select.svelte.ts";
+import { createSelect } from "./select.svelte.js";
 
 export interface TagInputConfig {
 	value: () => string[];

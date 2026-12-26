@@ -155,11 +155,12 @@ of them import an icon or hold a user-facing string.
 import Button from "@ku6epxboctuk/ui-kit/components/Button.svelte";
 ```
 
-Component declarations ship next to the sources as
-`src/components/*.svelte.d.ts`, and `exports` maps them through its `types`
-condition. A consumer needs no `paths`, no bundler alias and no extra tsconfig
-flag: the import resolves to the declaration for types and to the `.svelte`
-source for the bundler.
+`pnpm build` compiles `src/` into `dist/` with `svelte-package`. Runtime
+JavaScript and declarations ship from `dist/`, and `exports` maps each subpath
+through its `types` condition. A consumer needs no `paths`, no bundler alias
+and no extra tsconfig flag: Node 26 imports plain JavaScript from
+`node_modules`, and Svelte bundlers compile `.svelte` and `.svelte.js` modules
+with their own compiler.
 
 Every component, with all of its props, types and defaults:
 [docs/reference/components.md](https://github.com/Ku6epXBOCTuK/ui-kit/blob/main/docs/reference/components.md).
@@ -216,9 +217,9 @@ areas.
   dark block only overrides names from its own light block, that no `hct()`
   reaches a shipped file, and that every `var(--ui-*)` in the package and the
   preview resolves.
-- `pnpm build:types` writes `src/components/*.svelte.d.ts` from the component
-  sources. Run it after changing a component's props.
-- `pnpm check:types` fails when the committed declarations are out of date.
+- `pnpm build` generates `src/manifest.ts` from the contract and compiles
+  `src/` into `dist/` with `svelte-package`. Run it before publishing or
+  checking the package.
 - `pnpm test` runs the headless specs in `src/**/*.spec.svelte.ts`.
 - `pnpm dev` serves the component gallery on port 4322 and opens it in the
   browser, with the four theme and mode combinations side by side plus a form
@@ -232,8 +233,12 @@ areas.
   `interface Props` of every component. Prop descriptions come from the doc
   comment above the prop.
 - `pnpm docs:check` fails when the generated reference is out of date.
-- `pnpm build:manifest` writes `dist/manifest.js` and `dist/manifest.d.ts` with the public hook contract (runtime + types).
-- `pnpm check:manifest` fails when the manifest is out of date or when `data-part` hooks in component sources and the manifest contract diverge in either direction.
+- `pnpm build:manifest` writes `src/manifest.ts` from the public hook contract.
+- `pnpm check:manifest` fails when `src/manifest.ts` is out of date or when
+  `data-part` hooks in component sources and the manifest contract diverge in
+  either direction.
+- `pnpm check:package` packs the tarball, installs it under `node_modules`, and
+  imports the plain JavaScript exports on Node 26.
 - `pnpm preview` serves the token page on
   [http://localhost:4321/preview/](http://localhost:4321/preview/) with all four
   theme and mode combinations side by side.

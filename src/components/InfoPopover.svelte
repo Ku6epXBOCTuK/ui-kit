@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { placePopover } from "../headless/popover.svelte.ts";
+	import { placePopover } from "../headless/popover.svelte.js";
 
 	interface TriggerState {
 		open: boolean;

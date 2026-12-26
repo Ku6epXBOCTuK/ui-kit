@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createTagInput } from "../headless/tags.svelte.ts";
+	import { createTagInput } from "../headless/tags.svelte.js";
 	import Chip from "./Chip.svelte";
 	import Select from "./Select.svelte";
 
