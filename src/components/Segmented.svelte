@@ -1,14 +1,14 @@
-<script lang="ts">
-	interface Option {
-		value: string;
+<script lang="ts" generics="const T extends PropertyKey">
+	interface Option<V> {
+		value: V;
 		label: string;
 	}
 
 	interface Props {
 		/** Segments in display order. */
-		options: Option[];
+		options: Option<T>[];
 		/** Bindable value of the selected segment. */
-		value?: string;
+		value?: T;
 		/** Stretches the group to the container width. */
 		wide?: boolean;
 		/** Disables every segment. */
@@ -16,7 +16,7 @@
 		/** Accessible name of the radio group. */
 		label: string;
 		/** Called with the value of the picked segment. */
-		onchange?: (value: string) => void;
+		onchange?: (value: T) => void;
 		/** Extra classes on the group. */
 		class?: string;
 	}
@@ -38,7 +38,7 @@
 	);
 	const tabbableIndex = $derived(checkedIndex === -1 ? 0 : checkedIndex);
 
-	function select(option: Option, focus = false) {
+	function select(option: Option<T>, focus = false) {
 		if (disabled) return;
 		value = option.value;
 		onchange?.(option.value);

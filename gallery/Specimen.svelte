@@ -71,12 +71,15 @@
 		},
 	});
 
+	type View = "grid" | "list" | "table";
+	type FilterStatus = "active" | "backlog" | "closed";
+
 	let tags = $state(["bug", "ui"]);
 	let openedChip = $state("none");
 	let chipTags = $state(["ui", "ux"]);
 	let toggled = $state(["open", "blocked"]);
-	let view = $state("grid");
-	let statusFilter = $state(["open"]);
+	let view = $state<View>("grid");
+	let statusFilter = $state<FilterStatus[]>(["active"]);
 	const tagSuggestions = [
 		"bug",
 		"ui",
@@ -260,7 +263,8 @@
 	<FilterChips
 		label="Task statuses"
 		allLabel="All"
-		bind:value={statusFilter}
+		value={statusFilter}
+		onchange={(next) => (statusFilter = next)}
 		options={[
 			{ value: "active", label: "Active" },
 			{ value: "backlog", label: "Backlog" },
@@ -273,7 +277,8 @@
 	<span class="row-label">segmented / single choice: {view}</span>
 	<Segmented
 		label="View"
-		bind:value={view}
+		value={view}
+		onchange={(next) => (view = next)}
 		options={[
 			{ value: "grid", label: "Grid" },
 			{ value: "list", label: "List" },

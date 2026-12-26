@@ -1,16 +1,16 @@
-<script lang="ts">
+<script lang="ts" generics="const T extends PropertyKey">
 	import ToggleChip from "./ToggleChip.svelte";
 
-	interface Option {
-		value: string;
+	interface Option<V> {
+		value: V;
 		label: string;
 	}
 
 	interface Props {
 		/** Chips in display order. */
-		options: Option[];
+		options: Option<T>[];
 		/** Bindable selected values. */
-		value?: string[];
+		value?: T[];
 		/** Label of the select-all chip; no chip when omitted. */
 		allLabel?: string;
 		/** Accessible name of the group. */
@@ -18,14 +18,14 @@
 		/** Disables every chip. */
 		disabled?: boolean;
 		/** Called with the new selection. */
-		onchange?: (value: string[]) => void;
+		onchange?: (value: T[]) => void;
 		/** Extra classes on the group. */
 		class?: string;
 	}
 
 	let {
 		options,
-		value = $bindable([]),
+		value = $bindable<T[]>([]),
 		allLabel,
 		label,
 		disabled = false,
@@ -38,12 +38,12 @@
 			options.every((option) => value.includes(option.value)),
 	);
 
-	function commit(next: string[]) {
+	function commit(next: T[]) {
 		value = next;
 		onchange?.(next);
 	}
 
-	function toggle(option: Option) {
+	function toggle(option: Option<T>) {
 		if (disabled) return;
 		const next = value.includes(option.value)
 			? value.filter((item) => item !== option.value)

@@ -151,15 +151,15 @@ import FileDrop from "@ku6epxboctuk/ui-kit/components/FileDrop.svelte";
 import FilterChips from "@ku6epxboctuk/ui-kit/components/FilterChips.svelte";
 ```
 
-| Prop         | Type                        | Default | Description                                         |
-| ------------ | --------------------------- | ------- | --------------------------------------------------- |
-| `options`    | `Option[]`                  |         | Chips in display order.                             |
-| `bind:value` | `string[]`                  |         | Bindable selected values.                           |
-| `allLabel?`  | `string`                    |         | Label of the select-all chip; no chip when omitted. |
-| `label`      | `string`                    |         | Accessible name of the group.                       |
-| `disabled?`  | `boolean`                   | `false` | Disables every chip.                                |
-| `onchange?`  | `(value: string[]) => void` |         | Called with the new selection.                      |
-| `class?`     | `string`                    | `""`    | Extra classes on the group.                         |
+| Prop         | Type                   | Default | Description                                         |
+| ------------ | ---------------------- | ------- | --------------------------------------------------- |
+| `options`    | `Option<T>[]`          |         | Chips in display order.                             |
+| `bind:value` | `T[]`                  |         | Bindable selected values.                           |
+| `allLabel?`  | `string`               |         | Label of the select-all chip; no chip when omitted. |
+| `label`      | `string`               |         | Accessible name of the group.                       |
+| `disabled?`  | `boolean`              | `false` | Disables every chip.                                |
+| `onchange?`  | `(value: T[]) => void` |         | Called with the new selection.                      |
+| `class?`     | `string`               | `""`    | Extra classes on the group.                         |
 
 ## IconButton
 
@@ -341,15 +341,15 @@ import SectionTitle from "@ku6epxboctuk/ui-kit/components/SectionTitle.svelte";
 import Segmented from "@ku6epxboctuk/ui-kit/components/Segmented.svelte";
 ```
 
-| Prop         | Type                      | Default | Description                                  |
-| ------------ | ------------------------- | ------- | -------------------------------------------- |
-| `options`    | `Option[]`                |         | Segments in display order.                   |
-| `bind:value` | `string`                  |         | Bindable value of the selected segment.      |
-| `wide?`      | `boolean`                 | `false` | Stretches the group to the container width.  |
-| `disabled?`  | `boolean`                 | `false` | Disables every segment.                      |
-| `label`      | `string`                  |         | Accessible name of the radio group.          |
-| `onchange?`  | `(value: string) => void` |         | Called with the value of the picked segment. |
-| `class?`     | `string`                  | `""`    | Extra classes on the group.                  |
+| Prop         | Type                 | Default | Description                                  |
+| ------------ | -------------------- | ------- | -------------------------------------------- |
+| `options`    | `Option<T>[]`        |         | Segments in display order.                   |
+| `bind:value` | `T`                  |         | Bindable value of the selected segment.      |
+| `wide?`      | `boolean`            | `false` | Stretches the group to the container width.  |
+| `disabled?`  | `boolean`            | `false` | Disables every segment.                      |
+| `label`      | `string`             |         | Accessible name of the radio group.          |
+| `onchange?`  | `(value: T) => void` |         | Called with the value of the picked segment. |
+| `class?`     | `string`             | `""`    | Extra classes on the group.                  |
 
 ## Select
 

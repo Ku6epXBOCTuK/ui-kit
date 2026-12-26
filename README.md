@@ -203,6 +203,8 @@ active `ToggleChip`.
 with `aria-pressed`, so several can be on at once. With `allLabel` it adds a
 select-all chip that shows pressed only when every option is selected, selects
 them all on a partial set and clears the set when everything is already on.
+Option value types flow into `value` and `onchange` in both controls, so a
+typed union needs no cast.
 
 `Panel` is the container for grouped controls: a title, an optional
 description, a body that stacks its children, and a footer separated by a line
