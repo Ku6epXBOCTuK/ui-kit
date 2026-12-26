@@ -1,6 +1,12 @@
 // NOTE: Generated file. Edit scripts/manifest-contract.mjs and run `pnpm build:manifest`.
 
 export const publicParts = {
+	listItem: {
+		note: "DOM hooks for ListItem. `content` holds the main content and `end` holds the trailing action; the row variant comes from the parent List.",
+		parts: ["content", "end"],
+		consumerParts: [],
+		cssVars: [],
+	},
 	modal: {
 		note: "DOM hooks for Modal. `--modal-pad` on the modal root publishes the body inset to snippets.",
 		parts: ["footer"],

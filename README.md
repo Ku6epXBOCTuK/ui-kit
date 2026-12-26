@@ -211,6 +211,14 @@ description, a body that stacks its children, and a footer separated by a line
 for the form actions. `flush` drops the body padding for tables and scroll
 areas.
 
+`List` and `ListItem` are the list pair. `List` owns the frame and separators
+in three variants: `boxed`, `cards` and `plain`. `ListItem` owns the row inset,
+hover surface and layout, and reads the variant from its `List` through
+context, so the container and rows cannot disagree. `children` fills the main
+area (`data-part="content"`) and `end` pins actions to the right
+(`data-part="end"`). `ListItem` extends `HTMLLiAttributes`, so `data-*`,
+`draggable` and event handlers pass through.
+
 `Modal` publishes the body inset as `--modal-pad` on `[data-ui="modal"]`, so
 snippets can align full-bleed content without repeating the spacing step. A
 `footer` snippet renders in a full-width `data-part="footer"` bar below the

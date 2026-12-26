@@ -7,6 +7,8 @@
 	import FilterChips from "../src/components/FilterChips.svelte";
 	import IconButton from "../src/components/IconButton.svelte";
 	import InfoPopover from "../src/components/InfoPopover.svelte";
+	import List from "../src/components/List.svelte";
+	import ListItem from "../src/components/ListItem.svelte";
 	import Modal from "../src/components/Modal.svelte";
 	import Popover from "../src/components/Popover.svelte";
 	import ScrollArea from "../src/components/ScrollArea.svelte";
@@ -384,6 +386,48 @@
 </div>
 
 <div class="row">
+	<span class="row-label">list / boxed, cards, plain</span>
+	<div class="list-group">
+		<List>
+			<ListItem>
+				<span>Boxed row</span>
+				{#snippet end()}
+					<IconButton label="Add">{@render plus()}</IconButton>
+				{/snippet}
+			</ListItem>
+			<ListItem align="start">
+				<div class="list-stack">
+					<span>Tall row</span>
+					<span class="list-muted">Aligned to the top</span>
+				</div>
+				{#snippet end()}
+					<Button size="sm">Action</Button>
+				{/snippet}
+			</ListItem>
+		</List>
+		<List variant="cards">
+			<ListItem>
+				<span>Card row</span>
+				{#snippet end()}
+					<IconButton label="Add">{@render plus()}</IconButton>
+				{/snippet}
+			</ListItem>
+			<ListItem>
+				<span>Second card</span>
+			</ListItem>
+		</List>
+		<List variant="plain">
+			<ListItem>
+				<span>Plain row</span>
+				{#snippet end()}
+					<IconButton label="Remove">{@render trash()}</IconButton>
+				{/snippet}
+			</ListItem>
+		</List>
+	</div>
+</div>
+
+<div class="row">
 	<span class="row-label">scroll area / focus room (tab into a ring)</span>
 	<div class="block">
 		<div class="scroll-frame">
@@ -530,6 +574,24 @@
 		flex-direction: column;
 		gap: 8px;
 		width: 100%;
+	}
+
+	.list-group {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		width: 100%;
+	}
+
+	.list-stack {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.list-muted {
+		color: var(--ui-fg-muted);
+		font-size: var(--ui-fs-sm);
 	}
 
 	.sample-dot {

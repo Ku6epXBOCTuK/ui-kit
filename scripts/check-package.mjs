@@ -112,8 +112,9 @@ try {
 		[
 			`import Select from "${packageName}/components/Select.svelte";`,
 			`import InfoPopover from "${packageName}/components/InfoPopover.svelte";`,
+			`import ListItem from "${packageName}/components/ListItem.svelte";`,
 			`import { createSelect } from "${packageName}/headless/select.svelte.ts";`,
-			"void [Select, InfoPopover, createSelect];",
+			"void [Select, InfoPopover, ListItem, createSelect];",
 			"",
 		].join("\n"),
 	);
@@ -125,6 +126,7 @@ try {
 			include: [
 				`${packageName}/components/Select.svelte`,
 				`${packageName}/components/InfoPopover.svelte`,
+				`${packageName}/components/ListItem.svelte`,
 				`${packageName}/headless/select.svelte.ts`,
 			],
 		},

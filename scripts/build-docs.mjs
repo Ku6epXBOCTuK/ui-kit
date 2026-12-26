@@ -11,11 +11,11 @@ const outputFile = path.join(root, "docs", "reference", "components.md");
 const check = process.argv.includes("--check");
 
 function scriptOf(source) {
-	const match = source.match(
-		/<script[^>]*\blang="ts"[^>]*>([\s\S]*?)<\/script>/,
-	);
-	if (!match) throw new Error("no TypeScript script block");
-	return match[1];
+	const blocks = [
+		...source.matchAll(/<script[^>]*\blang="ts"[^>]*>([\s\S]*?)<\/script>/g),
+	];
+	if (blocks.length === 0) throw new Error("no TypeScript script block");
+	return blocks.map((block) => block[1]).join("\n");
 }
 
 function aliasTypes(file) {

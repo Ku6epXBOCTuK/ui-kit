@@ -217,11 +217,37 @@ import Label from "@ku6epxboctuk/ui-kit/components/Label.svelte";
 import List from "@ku6epxboctuk/ui-kit/components/List.svelte";
 ```
 
-| Prop       | Type      | Default | Description                                                          |
-| ---------- | --------- | ------- | -------------------------------------------------------------------- |
-| `plain?`   | `boolean` | `false` | Drops the box and the dividers, for rows that bring their own frame. |
-| `children` | `Snippet` |         | `li` rows.                                                           |
-| `class?`   | `string`  | `""`    | Extra classes on the list.                                           |
+| Prop       | Type                            | Default   | Description                                                                       |
+| ---------- | ------------------------------- | --------- | --------------------------------------------------------------------------------- |
+| `variant?` | `"boxed" \| "cards" \| "plain"` | `"boxed"` | Boxed rows inside a frame, cards separated by gaps, or plain rows without chrome. |
+| `children` | `Snippet`                       |           | ListItem rows.                                                                    |
+| `class?`   | `string`                        | `""`      | Extra classes on the list.                                                        |
+
+## ListItem
+
+```svelte
+import ListItem from "@ku6epxboctuk/ui-kit/components/ListItem.svelte";
+```
+
+Extends `HTMLLiAttributes`; those attributes and event handlers pass through.
+
+| Prop        | Type                  | Default    | Description                                             |
+| ----------- | --------------------- | ---------- | ------------------------------------------------------- |
+| `align?`    | `"start" \| "center"` | `"center"` | Cross-axis alignment of the content and the end action. |
+| `children?` | `Snippet`             |            | Main content of the row.                                |
+| `end?`      | `Snippet`             |            | Trailing action pinned to the right.                    |
+| `class?`    | `string`              | `""`       | Extra classes on the row.                               |
+
+### Public parts
+
+Contract: [`@ku6epxboctuk/ui-kit/manifest`](../../src/manifest.ts) (`publicParts.listItem`).
+
+DOM hooks for ListItem. `content` holds the main content and `end` holds the trailing action; the row variant comes from the parent List.
+
+| Part      | Rendered by |
+| --------- | ----------- |
+| `content` | component   |
+| `end`     | component   |
 
 ## Modal
 
