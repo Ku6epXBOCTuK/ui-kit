@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [0.13.0](https://github.com/Ku6epXBOCTuK/ui-kit/compare/d9feb5fd247680eb116eb676157d0a302251a79f..0.13.0) - 2026-12-27
+#### Features
+- standardize spacing on 4px\8px scale - ([149622f](https://github.com/Ku6epXBOCTuK/ui-kit/commit/149622f6f7afdfba3b0ef7eb4c062fc107bcd7be)) - Ku6epXBOCTuK
+- publish typed list variants and ListItem row - ([f54125d](https://github.com/Ku6epXBOCTuK/ui-kit/commit/f54125d03a2952dc7adfa9f29a7d919e5657239f)) - Ku6epXBOCTuK
+- publish body inset and footer slot - ([1b58be8](https://github.com/Ku6epXBOCTuK/ui-kit/commit/1b58be8614e4b220567a6dc27f660a0d9882e775)) - Ku6epXBOCTuK
+#### Bug Fixes
+- replace deleted package - ([6e1fc3e](https://github.com/Ku6epXBOCTuK/ui-kit/commit/6e1fc3eb7f7f8e900aaf384ca592db4f07a16980)) - Ku6epXBOCTuK
+- preserve option value types in Segmented and FilterChips components - ([5a29cb0](https://github.com/Ku6epXBOCTuK/ui-kit/commit/5a29cb0e523dbe1bb9d0a4fe45e73303b1826da0)) - Ku6epXBOCTuK
+- publish compiled dist runtime for node 26 - ([45aa3a3](https://github.com/Ku6epXBOCTuK/ui-kit/commit/45aa3a31a75f2b6215c25208c155075dd30b5a3c)) - Ku6epXBOCTuK
+
+- - -
+
 ## [0.12.2](https://github.com/Ku6epXBOCTuK/ui-kit/compare/239bfc0cdf1db5acb9be79f72a3b9fe3b6ab4530..0.12.2) - 2026-12-03
 #### Bug Fixes
 - publish runtime js and types from dist for node 26 - ([239bfc0](https://github.com/Ku6epXBOCTuK/ui-kit/commit/239bfc0cdf1db5acb9be79f72a3b9fe3b6ab4530)) - Ku6epXBOCTuK
