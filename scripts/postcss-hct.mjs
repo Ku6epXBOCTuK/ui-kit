@@ -2,7 +2,11 @@
 // var(...)` seed, channel math) and emits sRGB hex. `from` seeds resolve from
 // sibling custom properties (#hex, oklch(), rgb(), hct()); HCT stays the source.
 
-import { Color } from "@panmdaa/colors";
+import {
+	argbFromHex,
+	Hct,
+	hexFromArgb,
+} from "@material/material-color-utilities";
 
 const HCT_RE = /\bhct\(/;
 const VAR_RE = /^var\(\s*(--[\w-]+)\s*\)$/;
@@ -90,7 +94,7 @@ function replaceHctValues(node, value, env, result) {
 		const inner = value.slice(start + 4, end);
 		const hct = resolveHctBody(inner, env, new Set());
 		if (hct) {
-			out += Color.fromHct(hct.h, hct.c, hct.t).toHexColor();
+			out += hexFromArgb(Hct.from(hct.h, hct.c, hct.t).toInt());
 		} else {
 			result.warn(`postcss-hct: could not resolve hct(${inner})`, { node });
 			out += value.slice(start, end + 1);
@@ -248,7 +252,7 @@ function parseColorValue(text) {
 
 function channelsFromHex(hex) {
 	try {
-		const color = Color.from(hex);
+		const color = Hct.fromInt(argbFromHex(hex));
 		return { h: color.hue, c: color.chroma, t: color.tone };
 	} catch {
 		return null;

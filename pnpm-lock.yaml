@@ -181,9 +181,9 @@ importers:
       '@fontsource/nunito':
         specifier: ^5.3.0
         version: 5.3.0
-      '@panmdaa/colors':
-        specifier: ^0.4.2
-        version: 0.4.2
+      '@material/material-color-utilities':
+        specifier: 0.3.0
+        version: 0.3.0
       '@sveltejs/package':
         specifier: ^3.0.2
         version: 3.0.2(svelte@5.57.2)(typescript@6.0.3)
@@ -308,12 +308,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@material/material-color-utilities@0.3.0':
+    resolution: {integrity: sha512-ztmtTd6xwnuh2/xu+Vb01btgV8SQWYCaK56CkRK8gEkWe5TuDyBcYJ0wgkMRn+2VcE9KUmhvkz+N9GHrqw/C0g==}
+
   '@oxc-project/types@0.155.0':
     resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
-
-  '@panmdaa/colors@0.4.2':
-    resolution: {integrity: sha512-6dLYuqV3u7mFYK8gCMsMU1SKiL/H52WygYMSoDQz/iAMs1l8+EKxFdsApPAGSV+VeCUzYT3sIDYKr1WiXsilDw==}
-    engines: {node: '>=18'}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
@@ -923,9 +922,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@oxc-project/types@0.155.0': {}
+  '@material/material-color-utilities@0.3.0': {}
 
-  '@panmdaa/colors@0.4.2': {}
+  '@oxc-project/types@0.155.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true
