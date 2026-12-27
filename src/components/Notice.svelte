@@ -92,9 +92,9 @@
 	.ui-notice[data-variant="box"] {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-3);
+		gap: var(--ui-space-12);
 		box-sizing: border-box;
-		padding: var(--ui-space-4);
+		padding: var(--ui-space-16);
 		border: var(--ui-line-w) solid
 			color-mix(in srgb, var(--notice-ink) 50%, var(--ui-line));
 		border-radius: var(--ui-r-panel);

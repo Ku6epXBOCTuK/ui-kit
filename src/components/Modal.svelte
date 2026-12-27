@@ -100,10 +100,10 @@
 
 <style>
 	.ui-modal {
-		--modal-pad: var(--ui-space-6);
+		--modal-pad: var(--ui-space-32);
 		width: 30rem;
-		max-width: calc(100vw - var(--ui-space-6));
-		max-height: calc(100dvh - var(--ui-space-6));
+		max-width: calc(100vw - var(--ui-space-32));
+		max-height: calc(100dvh - var(--ui-space-32));
 		padding: 0;
 		border: var(--ui-line-w) solid var(--ui-line);
 		border-radius: var(--ui-r-panel);
@@ -127,13 +127,13 @@
 	}
 
 	.ui-modal[data-size="full"] {
-		--modal-pad: var(--ui-space-3);
+		--modal-pad: var(--ui-space-12);
 		width: fit-content;
-		max-width: calc(100dvw - var(--ui-space-6));
+		max-width: calc(100dvw - var(--ui-space-32));
 	}
 
 	.ui-modal[data-size="full"] .ui-modal-top {
-		padding: var(--ui-space-2) var(--modal-pad);
+		padding: var(--ui-space-8) var(--modal-pad);
 	}
 
 	.ui-modal[data-size="full"] .ui-modal-title {
@@ -148,7 +148,7 @@
 		flex: none;
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 	}
 
 	.ui-modal-top {
@@ -156,8 +156,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--ui-space-2);
-		padding: var(--ui-space-5) var(--modal-pad) var(--ui-space-2);
+		gap: var(--ui-space-8);
+		padding: var(--ui-space-24) var(--modal-pad) var(--ui-space-8);
 	}
 
 	.ui-modal-title {
@@ -184,8 +184,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: var(--ui-space-2);
-		padding: var(--ui-space-3) var(--modal-pad);
+		gap: var(--ui-space-8);
+		padding: var(--ui-space-12) var(--modal-pad);
 		border-top: var(--ui-line-w) solid var(--ui-line);
 	}
 

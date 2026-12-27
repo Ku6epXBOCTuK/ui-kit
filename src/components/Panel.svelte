@@ -73,15 +73,15 @@
 	.ui-panel-head {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-1);
-		padding: var(--ui-space-4) var(--ui-space-4) var(--ui-space-3);
+		gap: var(--ui-space-4);
+		padding: var(--ui-space-16) var(--ui-space-16) var(--ui-space-12);
 	}
 
 	.ui-panel-head-bar {
 		flex-direction: row;
 		align-items: center;
-		gap: var(--ui-space-4);
-		padding-bottom: var(--ui-space-3);
+		gap: var(--ui-space-16);
+		padding-bottom: var(--ui-space-12);
 		border-bottom: var(--ui-line-w) solid var(--ui-line);
 	}
 
@@ -96,9 +96,9 @@
 	.ui-panel-body {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-4);
+		gap: var(--ui-space-16);
 		min-width: 0;
-		padding: var(--ui-space-4);
+		padding: var(--ui-space-16);
 	}
 
 	.ui-panel[data-flush] .ui-panel-body {
@@ -109,8 +109,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: var(--ui-space-2);
-		padding: var(--ui-space-3) var(--ui-space-4);
+		gap: var(--ui-space-8);
+		padding: var(--ui-space-12) var(--ui-space-16);
 		border-top: var(--ui-line-w) solid var(--ui-line);
 	}
 </style>

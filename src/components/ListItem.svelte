@@ -47,9 +47,9 @@
 	.ui-list-item {
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-3);
+		gap: var(--ui-space-12);
 		min-width: 0;
-		padding: var(--ui-space-3);
+		padding: var(--ui-space-12);
 	}
 
 	.ui-list-item[data-align="start"] {
@@ -75,6 +75,6 @@
 		flex: none;
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 	}
 </style>

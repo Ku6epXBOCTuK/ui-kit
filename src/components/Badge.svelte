@@ -55,10 +55,10 @@
 	.ui-badge {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		box-sizing: border-box;
 		height: var(--ui-control-h-sm);
-		padding: 0 var(--ui-space-2);
+		padding: 0 var(--ui-space-8);
 		border: var(--ui-line-w) solid transparent;
 		border-radius: var(--ui-r-chip);
 		font-family: var(--ui-label-font);
@@ -72,13 +72,13 @@
 
 	.ui-badge[data-size="xs"] {
 		height: auto;
-		padding: calc(var(--ui-space-1) / 2) var(--ui-space-2);
+		padding: calc(var(--ui-space-4) / 2) var(--ui-space-8);
 		line-height: 1.4;
 	}
 
 	.ui-badge[data-size="md"] {
 		height: var(--ui-control-h-md);
-		padding: 0 var(--ui-space-3);
+		padding: 0 var(--ui-space-12);
 		font-size: var(--ui-fs-sm);
 	}
 

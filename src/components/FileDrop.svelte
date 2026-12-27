@@ -97,7 +97,7 @@
 		align-items: center;
 		justify-content: center;
 		min-height: 4.5rem;
-		padding: var(--ui-space-4) var(--ui-space-3);
+		padding: var(--ui-space-16) var(--ui-space-12);
 		border: var(--ui-field-line-w) dashed var(--ui-field-line);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-field);

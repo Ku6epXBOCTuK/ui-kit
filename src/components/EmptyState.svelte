@@ -26,8 +26,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--ui-space-3);
-		padding: var(--ui-space-6) var(--ui-space-4);
+		gap: var(--ui-space-12);
+		padding: var(--ui-space-32) var(--ui-space-16);
 		border: var(--ui-line-w) dashed var(--ui-line-strong);
 		border-radius: var(--ui-r-panel);
 		color: var(--ui-fg-muted);
@@ -41,6 +41,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 	}
 </style>

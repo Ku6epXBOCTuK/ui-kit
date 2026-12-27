@@ -25,7 +25,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--ui-space-4);
+		gap: var(--ui-space-16);
 		flex-wrap: wrap;
 	}
 
@@ -42,7 +42,7 @@
 	.ui-page-header-actions {
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 		flex-wrap: wrap;
 	}
 </style>

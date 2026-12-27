@@ -134,14 +134,14 @@
 		position: fixed;
 		inset: auto;
 		margin: 0;
-		max-width: calc(100dvw - var(--ui-space-2) * 2);
-		max-height: calc(100dvh - var(--ui-space-2) * 2);
+		max-width: calc(100dvw - var(--ui-space-8) * 2);
+		max-height: calc(100dvh - var(--ui-space-8) * 2);
 		overflow: auto;
 	}
 
 	:where(.ui-popover) {
 		box-sizing: border-box;
-		padding: var(--ui-space-2);
+		padding: var(--ui-space-8);
 		border: var(--ui-line-w) solid var(--ui-line);
 		border-radius: var(--ui-r-panel);
 		background: var(--ui-panel);
@@ -163,6 +163,6 @@
 	.ui-popover:popover-open {
 		display: grid;
 		align-content: start;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 	}
 </style>

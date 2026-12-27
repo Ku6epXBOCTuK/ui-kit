@@ -1,5 +1,5 @@
-/* NOTE: Authoring source, not shipped. hct() is transpiled to hex by
-   build-themes.mjs, because a consumer must not need a PostCSS plugin. */
+/* NOTE: Authoring source, not shipped. build-themes.mjs transpiles hct() to
+   hex and expands @ui-spacing, so a consumer needs no PostCSS plugin. */
 
 @layer ui-tokens {
 	:root,
@@ -82,14 +82,7 @@
 		--ui-control-h-md: 32px;
 		--ui-control-h-lg: 40px;
 
-		--ui-space-1: 4px;
-		--ui-space-2: 8px;
-		--ui-space-3: 12px;
-		--ui-space-4: 16px;
-		--ui-space-5: 24px;
-		--ui-space-6: 32px;
-		--ui-space-7: 48px;
-		--ui-space-8: 64px;
+		@ui-spacing;
 
 		--ui-font: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 		--ui-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;

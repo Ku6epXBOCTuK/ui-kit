@@ -66,10 +66,10 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 		box-sizing: border-box;
 		height: var(--ui-control-h-md);
-		padding: 0 var(--ui-space-4);
+		padding: 0 var(--ui-space-16);
 		border: var(--ui-line-w) solid transparent;
 		border-radius: var(--ui-r-control);
 		box-shadow: var(--ui-shadow-control);
@@ -88,13 +88,13 @@
 
 	.ui-button[data-size="sm"] {
 		height: var(--ui-control-h-sm);
-		padding: 0 var(--ui-space-3);
+		padding: 0 var(--ui-space-12);
 		font-size: var(--ui-fs-sm);
 	}
 
 	.ui-button[data-size="lg"] {
 		height: var(--ui-control-h-lg);
-		padding: 0 var(--ui-space-5);
+		padding: 0 var(--ui-space-24);
 		font-size: var(--ui-fs-lg);
 	}
 

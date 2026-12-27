@@ -38,7 +38,7 @@
 		box-sizing: border-box;
 		width: 100%;
 		min-width: 0;
-		padding: var(--ui-space-3);
+		padding: var(--ui-space-12);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-field);

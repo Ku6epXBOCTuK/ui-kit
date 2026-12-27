@@ -126,7 +126,7 @@
 		align-items: center;
 		justify-content: center;
 		flex: 1 0 auto;
-		padding: var(--ui-space-2) var(--ui-space-3);
+		padding: var(--ui-space-8) var(--ui-space-12);
 		border: 0;
 		border-right: 1px solid var(--ui-line);
 		background: transparent;

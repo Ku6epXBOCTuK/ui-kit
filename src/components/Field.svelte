@@ -61,7 +61,7 @@
 	.ui-field {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		min-width: 0;
 	}
 
@@ -69,8 +69,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		column-gap: var(--ui-space-3);
-		row-gap: var(--ui-space-1);
+		column-gap: var(--ui-space-12);
+		row-gap: var(--ui-space-4);
 	}
 
 	.ui-field[data-orientation="row"] > .ui-field-message {
@@ -80,7 +80,7 @@
 	.ui-field-label {
 		display: inline-flex;
 		align-items: baseline;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		font-family: var(--ui-label-font);
 		font-size: var(--ui-fs-xs);
 		font-weight: 600;

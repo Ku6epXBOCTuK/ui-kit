@@ -87,6 +87,6 @@
 	.ui-filter-chips {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 	}
 </style>

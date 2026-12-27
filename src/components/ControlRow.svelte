@@ -20,7 +20,7 @@
 
 	let {
 		align = "end",
-		gap = "var(--ui-space-2)",
+		gap = "var(--ui-space-8)",
 		wrap = false,
 		children,
 		end,

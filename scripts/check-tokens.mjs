@@ -1,9 +1,10 @@
-// NOTE: Guards the token contract: both themes define the same set, a dark
-// block may only override tokens of its own light block, every var(--ui-*)
-// resolves and no hct() reaches a consumer. Exit 1 on any violation.
+// NOTE: Guards the token contract: themes share the spacing rule and token set,
+// dark blocks only override their own light block, var(--ui-*) resolves and no
+// hct() reaches a shipped file.
 import { readFile, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
+import { SPACE_STEPS } from "./scale.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -65,10 +66,30 @@ const tool = blocks(await read("tokens/tool.css"), "tool");
 const kawaii = blocks(await read("tokens/kawaii.css"), "kawaii");
 
 const errors = [];
+const expectedSpacing = new Map(
+	SPACE_STEPS.map((px) => [`--ui-space-${px}`, `${px}px`]),
+);
 
 for (const [label, theme] of Object.entries({ tool, kawaii })) {
 	if (theme.light.size === 0) errors.push(`${label}: no light tokens found`);
 	errors.push(...diff(theme.light, theme.dark.keys(), `${label} dark`));
+
+	const spacing = new Set(
+		[...theme.light.keys()].filter((name) => name.startsWith("--ui-space-")),
+	);
+	for (const [name, value] of expectedSpacing) {
+		if (!spacing.has(name)) errors.push(`${label} light: missing ${name}`);
+		else if (theme.light.get(name) !== value)
+			errors.push(`${label} light: ${name} must be ${value}`);
+	}
+	for (const name of spacing) {
+		if (!expectedSpacing.has(name))
+			errors.push(`${label} light: extra ${name}`);
+	}
+	for (const name of theme.dark.keys()) {
+		if (expectedSpacing.has(name))
+			errors.push(`${label} dark: must not override ${name}`);
+	}
 }
 
 const contract = new Set(tool.light.keys());

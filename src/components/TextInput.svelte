@@ -68,8 +68,8 @@
 		width: 100%;
 		min-width: 0;
 		height: var(--ui-control-h-md);
-		padding: 0 var(--ui-space-3);
-		gap: var(--ui-space-2);
+		padding: 0 var(--ui-space-12);
+		gap: var(--ui-space-8);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-field);
@@ -84,13 +84,13 @@
 
 	.ui-input-root[data-size="sm"] {
 		height: var(--ui-control-h-sm);
-		padding: 0 var(--ui-space-2);
+		padding: 0 var(--ui-space-8);
 		font-size: var(--ui-fs-sm);
 	}
 
 	.ui-input-root[data-size="lg"] {
 		height: var(--ui-control-h-lg);
-		padding: 0 var(--ui-space-4);
+		padding: 0 var(--ui-space-16);
 		font-size: var(--ui-fs-lg);
 	}
 

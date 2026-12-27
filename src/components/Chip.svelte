@@ -80,9 +80,9 @@
 	.ui-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		max-width: 100%;
-		padding: 0 var(--ui-space-2);
+		padding: 0 var(--ui-space-8);
 		border: 1px solid var(--ui-line-strong);
 		border-radius: var(--ui-r-chip);
 		background: var(--ui-surface);
@@ -99,7 +99,7 @@
 	}
 
 	.ui-chip:has(.ui-chip-remove) {
-		padding-inline-end: var(--ui-space-1);
+		padding-inline-end: var(--ui-space-4);
 	}
 
 	.ui-chip-label {

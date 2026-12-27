@@ -204,7 +204,7 @@
 	.ui-info-popover-trigger {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		flex: none;
 		appearance: none;
 		margin: 0;
@@ -239,8 +239,8 @@
 		inset: auto;
 		margin: 0;
 		width: max-content;
-		max-width: min(24rem, calc(100dvw - var(--ui-space-4)));
-		padding: var(--ui-space-2) var(--ui-space-3);
+		max-width: min(24rem, calc(100dvw - var(--ui-space-16)));
+		padding: var(--ui-space-8) var(--ui-space-12);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-field);

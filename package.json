@@ -63,7 +63,7 @@
 		"check:package": "node scripts/check-package.mjs",
 		"docs:build": "node scripts/build-docs.mjs",
 		"docs:check": "node scripts/build-docs.mjs --check",
-		"post-check": "goh-comments && pnpm format:check && pnpm check && pnpm check:tokens && pnpm build && pnpm check:manifest && pnpm docs:check && pnpm check:package && pnpm test",
+		"post-check": "goh-comments && pnpm format:check && pnpm check && pnpm check:tokens && pnpm build:themes --check && pnpm build && pnpm check:manifest && pnpm docs:check && pnpm check:package && pnpm test",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
@@ -72,7 +72,7 @@
 		"dev": "vite --config vite.config.gallery.ts --open",
 		"build:gallery": "vite build --config vite.config.gallery.ts",
 		"preview": "node scripts/preview.mjs",
-		"prepublishOnly": "pnpm check && pnpm test && pnpm build:themes && pnpm build && pnpm check:manifest && pnpm docs:check && pnpm check:package"
+		"prepublishOnly": "pnpm check && pnpm test && pnpm build:themes && pnpm build:themes --check && pnpm build && pnpm check:manifest && pnpm docs:check && pnpm check:package"
 	},
 	"peerDependencies": {
 		"svelte": "^5.57.0"

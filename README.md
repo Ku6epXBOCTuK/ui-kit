@@ -22,7 +22,7 @@ active.
 
 ## Tokens
 
-68 custom properties, all prefixed `--ui-`, in six groups.
+71 custom properties, all prefixed `--ui-`, in six groups.
 
 Surfaces:
 `--ui-bg --ui-bg-muted --ui-surface --ui-panel --ui-field --ui-hover --ui-selected --ui-backdrop`
@@ -54,7 +54,13 @@ Shape:
 `--ui-r-chip --ui-r-control --ui-r-panel --ui-r-pill --ui-shadow-color --ui-shadow-control --ui-shadow-raised --ui-shadow-panel --ui-shadow-pop`
 
 Density and type:
-`--ui-control-h-sm|md|lg --ui-space-1..8 --ui-font --ui-font-mono --ui-fs-xs|sm|md|lg|xl --ui-lh --ui-label-font --ui-label-transform --ui-label-track --ui-duration`
+`--ui-control-h-sm|md|lg --ui-space-4|8|12|16|20|24|32|40|48|56|64 --ui-font --ui-font-mono --ui-fs-xs|sm|md|lg|xl --ui-lh --ui-label-font --ui-label-transform --ui-label-track --ui-duration`
+
+Spacing follows one rule: 4px steps up to 24px, then 8px layout steps to 64px.
+Each token name equals its pixel value, so `--ui-space-20` covers a 20px inset
+and a new step can be added without renumbering or changing existing values.
+`scripts/scale.mjs` defines the rule and `scripts/check-tokens.mjs` enforces it
+in both themes.
 
 Plus `--ui-brand-seed`, the one input the `tool` theme is generated from.
 
@@ -63,8 +69,10 @@ danger, info. Domain palettes, such as the task statuses of `xboct-log`, stay in
 the application.
 
 `tool` is generated from `tokens/tool.src.css`, where colours are authored as
-`hct()`. `pnpm build:themes` transpiles them to plain hex, so no consumer needs
-a PostCSS plugin. `kawaii` is written directly in `oklch()`.
+`hct()`. `pnpm build:themes` transpiles them to plain hex and expands the shared
+spacing scale from `scripts/scale.mjs`, so no consumer needs a PostCSS plugin.
+`kawaii` is authored in `tokens/kawaii.src.css` in `oklch()` and generated the
+same way. Both shipped files stay self-contained.
 
 Both themes live in the `ui-tokens` cascade layer, so any unlayered rule from
 the application wins without a specificity fight. The flip side: a bare
@@ -226,12 +234,14 @@ scrollable body, for actions that must reach the modal edges.
 
 ## Scripts
 
-- `pnpm build:themes` writes `tokens/tool.css` from `tokens/tool.src.css`. Run
-  it after editing the source.
-- `pnpm check:tokens` asserts that both themes define the same 68 names, that a
-  dark block only overrides names from its own light block, that no `hct()`
-  reaches a shipped file, and that every `var(--ui-*)` in the package and the
-  preview resolves.
+- `pnpm build:themes` writes `tokens/tool.css` and `tokens/kawaii.css` from
+  their `.src.css` sources, expanding `@ui-spacing` from `scripts/scale.mjs`.
+  Run it after editing a source or the scale. `pnpm build:themes --check` fails
+  when the shipped files are out of date.
+- `pnpm check:tokens` asserts that both themes follow the spacing rule, define
+  the same 71 names, that a dark block only overrides names from its own light
+  block, that no `hct()` reaches a shipped file, and that every `var(--ui-*)`
+  in the package and the preview resolves.
 - `pnpm build` generates `src/manifest.ts` from the contract and compiles
   `src/` into `dist/` with `svelte-package`. Run it before publishing or
   checking the package.

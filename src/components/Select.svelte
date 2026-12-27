@@ -283,11 +283,11 @@
 	:where([data-ui="select"]) :global([data-part="trigger"]) {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 		box-sizing: border-box;
 		width: 100%;
 		height: var(--ui-control-h-md);
-		padding: 0 var(--ui-space-3);
+		padding: 0 var(--ui-space-12);
 		border: var(--ui-line-w) solid var(--ui-line-strong);
 		border-radius: var(--ui-r-control);
 		background: transparent;
@@ -384,7 +384,7 @@
 	}
 
 	.ui-select[data-variant="field"] :global([data-part="trigger"]) {
-		padding: 0 var(--ui-space-3);
+		padding: 0 var(--ui-space-12);
 		border: var(--ui-field-line-w) solid var(--ui-field-line);
 		background: var(--ui-field);
 		color: var(--ui-fg);
@@ -397,7 +397,7 @@
 		margin: 0;
 		flex-direction: column;
 		min-width: 10rem;
-		padding: var(--ui-space-1);
+		padding: var(--ui-space-4);
 		border: var(--ui-line-w) solid var(--ui-line-strong);
 		border-radius: var(--ui-r-control);
 		background: var(--ui-panel);
@@ -412,8 +412,8 @@
 
 	.ui-select-search {
 		width: 100%;
-		margin-bottom: var(--ui-space-1);
-		padding: var(--ui-space-2);
+		margin-bottom: var(--ui-space-4);
+		padding: var(--ui-space-8);
 		border: 0;
 		border-bottom: var(--ui-line-w) solid var(--ui-line);
 		background: transparent;
@@ -437,9 +437,9 @@
 	.ui-select-option {
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 		width: 100%;
-		padding: var(--ui-space-2);
+		padding: var(--ui-space-8);
 		border: 0;
 		border-radius: var(--ui-r-chip);
 		background: transparent;
@@ -498,19 +498,19 @@
 
 	.ui-select-empty {
 		margin: 0;
-		padding: var(--ui-space-2);
+		padding: var(--ui-space-8);
 		color: var(--ui-fg-muted);
 		font-size: var(--ui-fs-sm);
 	}
 
 	.ui-select-footer {
-		padding-top: var(--ui-space-1);
+		padding-top: var(--ui-space-4);
 		border-top: var(--ui-line-w) solid var(--ui-line);
 	}
 
 	.ui-select-footer :global(button) {
 		width: 100%;
-		padding: var(--ui-space-2);
+		padding: var(--ui-space-8);
 		border: 0;
 		border-radius: var(--ui-r-chip);
 		background: transparent;

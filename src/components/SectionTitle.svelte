@@ -44,7 +44,7 @@
 	.ui-section-title {
 		display: flex;
 		align-items: center;
-		gap: var(--ui-space-3);
+		gap: var(--ui-space-12);
 		margin: 0;
 		font-family: var(--ui-font);
 		font-weight: 600;

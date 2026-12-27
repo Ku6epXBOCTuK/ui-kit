@@ -37,9 +37,9 @@
 	.ui-toggle-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--ui-space-2);
+		gap: var(--ui-space-8);
 		box-sizing: border-box;
-		padding: var(--ui-space-1) var(--ui-space-2);
+		padding: var(--ui-space-4) var(--ui-space-8);
 		border: 1px solid var(--ui-line);
 		border-radius: var(--ui-r-chip);
 		background: var(--ui-surface);

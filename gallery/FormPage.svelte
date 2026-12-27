@@ -176,13 +176,13 @@
 	.form {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-4);
+		gap: var(--ui-space-16);
 	}
 
 	.form-field {
 		display: flex;
 		flex-direction: column;
-		gap: var(--ui-space-1);
+		gap: var(--ui-space-4);
 		min-width: 0;
 	}
 </style>
